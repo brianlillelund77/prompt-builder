@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt Builder – AI i praksis</title>
+<style>
+:root{--g:#102E25;--o:#CD6844;--ink:#202a25;--muted:#64716b;--line:#dce4df}
+*{box-sizing:border-box}body{margin:0;background:#f6f8f6;color:var(--ink);font:16px/1.5 system-ui,Arial,sans-serif}
+header{background:var(--g);color:white;padding:28px 20px}.wrap{max-width:900px;margin:auto;padding:0 18px}
+h1{font-size:clamp(1.8rem,4vw,2.5rem);margin:.3rem 0}header p{max-width:650px;color:#e5eee9}
+main{padding:25px 0 45px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:21px;margin-bottom:18px}
+h2{font-size:1.2rem;color:var(--g);margin:0 0 10px}.intro,.hint,.note{color:var(--muted)}
+.mode{display:flex;gap:10px;flex-wrap:wrap}.mode label{border:1px solid var(--line);padding:12px;border-radius:9px;flex:1;min-width:190px}
+.field{margin:17px 0}.field label{font-weight:700;display:block}.hint{font-size:.9rem;margin:3px 0 7px}
+.example{font-size:.86rem;background:#f3f6f3;border-left:3px solid var(--o);padding:7px 10px;margin:7px 0;border-radius:0 6px 6px 0}
+textarea{width:100%;min-height:88px;padding:10px;border:1px solid #cbd6cf;border-radius:8px;font:inherit;resize:vertical}
+textarea:focus{outline:3px solid #cd684433;border-color:var(--o)}#finalPrompt{min-height:300px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}button{padding:11px 16px;border:0;border-radius:8px;font:inherit;font-weight:650;cursor:pointer}
+.primary{background:var(--g);color:white}.secondary{background:#edf2ee;color:var(--g)}.clear{background:white;color:#713d32;border:1px solid #e6d5d0}
+.status{color:var(--g);min-height:1.5em;margin-top:8px}.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);padding:0 15px 25px;font-size:.85rem}
+@media(max-width:600px){.panel{padding:16px}.actions button{width:100%}}
+
+.preset{display:flex;gap:8px;align-items:center;margin:8px 0}
+.preset select{flex:1;min-width:0;padding:8px;border:1px solid #cbd6cf;border-radius:7px;background:white;font:inherit;font-size:.9rem}
+.presetBtn{padding:8px 12px;background:#edf2ee;color:var(--g);border:1px solid var(--line);font-size:.9rem}
+@media(max-width:520px){.preset{align-items:stretch;flex-direction:column}.preset select,.presetBtn{width:100%}}
+
+.book-intro{max-width:780px;margin:0 auto 1.25rem;padding:.85rem 1rem;border-left:4px solid #CD6844;background:#f4f6f3;border-radius:4px;color:#26352f;line-height:1.55}
+.book-intro strong{color:#102E25}
+.about-tool{margin-top:2rem;padding:1.1rem 1.25rem;border-top:1px solid #d9e0db;color:#34443c;line-height:1.6;font-size:.95rem}
+.about-tool h2{color:#102E25;margin:0 0 .45rem;font-size:1.1rem}
+.about-tool a{color:#102E25;text-decoration:underline}
+</style></head><body>
+<header><div class="wrap"><div>AI I PRAKSIS · DIGITALT VÆRKTØJ</div><h1>Prompt Builder</h1>
+<p class="book-intro">Et praktisk værktøj fra bogen <strong>AI i praksis – Fra bruger til kompetent AI-bruger</strong>. Brug de ni prompt-elementer til at opbygge, forbedre og genbruge prompts.</p>
+<p>Byg en tydelig prompt ved at beskrive opgaven, konteksten og det resultat, du ønsker.</p></div></header>
+<main class="wrap">
+<section class="panel"><h2>1. Vælg arbejdsform</h2><p class="intro">Start enkelt, eller brug alle ni elementer, når opgaven kræver mere præcision.</p>
+<div class="mode"><label><input type="radio" name="level" value="simple" checked> <b>Enkel</b><br><small>Opgave, kontekst og output</small></label>
+<label><input type="radio" name="level" value="advanced"> <b>Avanceret</b><br><small>Alle ni prompt-elementer</small></label></div></section>
+<section class="panel"><h2>2. Beskriv din opgave</h2><p class="intro">Du behøver ikke udfylde alle felter. Skriv det, du ved, og lad resten stå tomt. I nogle felter kan du også vælge et standardforslag og tilpasse det.</p>
+<div class="field" data-field="role"><label for="role">1. Rolle</label><p class="hint">Hvilket perspektiv eller hvilken arbejdsform skal AI anvende?</p><div class="example">Eksempel: Arbejd som en erfaren projektplanlægger, der hjælper med at skabe overblik.</div><div class="preset"><select aria-label="Standardforslag til rolle" data-preset-for="role"><option value="">Vælg et standardforslag…</option><option value="Arbejd som en analytisk og konstruktiv sparringspartner. Tilpas perspektiv og detaljeringsniveau til opgaven, og vær tydelig om begrænsninger.">Analytisk og konstruktiv sparringspartner</option><option value="Arbejd som en kritisk sparringspartner. Undersøg mine antagelser, peg på svagheder, og foreslå relevante alternativer uden blot at give mig ret.">Kritisk sparringspartner</option></select><button type="button" class="presetBtn" data-apply-preset="role">Indsæt</button></div><textarea id="role" placeholder="Beskriv den ønskede rolle eller tilgang…"></textarea></div>
+<div class="field"><label for="task">2. Opgave</label><p class="hint">Hvad skal AI konkret hjælpe dig med?</p><div class="example">Eksempel: Udarbejd et forslag til en projektplan for udvikling af et nyt produkt.</div><textarea id="task" placeholder="Beskriv opgaven så konkret som muligt…"></textarea></div>
+<div class="field"><label for="context">3. Kontekst</label><p class="hint">Hvilke oplysninger, hvilken baggrund og hvilke kilder skal AI kende?</p><div class="example">Eksempel: Projektet løber over seks måneder og involverer et tværfagligt team på otte personer.</div><p class="note"><strong>Husk dokumenter:</strong> Hvis AI skal bruge rapporter, PDF-filer, regneark eller andre dokumenter, skal du normalt selv vedhæfte eller uploade dem i den AI-tjeneste, du bruger. Prompt Builder overfører ikke filer. Skriv gerne, hvilke dokumenter AI skal gennemgå, og kontrollér, at de er vedhæftet og tilgængelige for AI.</p><div class="preset"><select aria-label="Standardforslag til kontekst" data-preset-for="context"><option value="">Vælg et standardforslag…</option><option value="Jeg vedhæfter de relevante dokumenter og kilder i AI-tjenesten. Gennemgå først materialet, og lav en kort samlet oversigt over hovedpunkter, vigtige oplysninger, eventuelle modstridende udsagn og manglende information. Skeln mellem, hvad der fremgår direkte af materialet, og hvad du udleder. Afvent min gennemgang og godkendelse af oversigten, før du fortsætter med selve analysen.">Gennemgå dokumenter og afvent min godkendelse</option></select><button type="button" class="presetBtn" data-apply-preset="context">Indsæt</button></div><textarea id="context" placeholder="Beskriv baggrunden, relevante oplysninger og dokumenter, som du vil give AI adgang til…"></textarea></div>
+<div class="field" data-field="purpose"><label for="purpose">4. Formål</label><p class="hint">Hvad skal resultatet bruges til?</p><textarea id="purpose" placeholder="Beskriv formålet…"></textarea></div>
+<div class="field" data-field="constraints"><label for="constraints">5. Rammer</label><p class="hint">Hvilke krav, begrænsninger eller prioriteringer gælder?</p><textarea id="constraints" placeholder="Angiv krav og begrænsninger…"></textarea></div>
+<div class="field" data-field="method"><label for="method">6. Metode</label><p class="hint">Hvordan skal AI gribe opgaven an? Vælg en struktureret arbejdsproces, eller bed AI undersøge og sammenligne forskellige muligheder.</p><div class="preset"><select aria-label="Standardforslag til metode" data-preset-for="method"><option value="">Vælg et standardforslag…</option><option value="Arbejd med opgaven gennem en struktureret proces. Skab først et samlet overblik, opdel derefter opgaven i relevante dele, og arbejd systematisk med delene, før du samler dem i et resultat. Forklar kort de vigtigste trin og valg undervejs.">Struktureret fremgangsmåde</option><option value="Undersøg problemstillingen fra flere relevante perspektiver. Identificér mulige løsninger eller tilgange, og sammenlign dem med tydelige fordele, ulemper og konsekvenser. Afslut med en begrundet vurdering af mulighederne.">Analyse og sammenligning</option></select><button type="button" class="presetBtn" data-apply-preset="method">Indsæt</button></div><textarea id="method" placeholder="Beskriv en ønsket fremgangsmåde…"></textarea></div>
+<div class="field"><label for="output">7. Output</label><p class="hint">Hvordan skal svaret struktureres og præsenteres?</p><div class="example">Eksempel: En tabel med aktiviteter, ansvar, milepæle og risici.</div><textarea id="output" placeholder="Beskriv format og detaljeringsniveau…"></textarea></div>
+<div class="field" data-field="quality"><label for="quality">8. Kvalitetssikring</label><p class="hint">Hvad skal AI kontrollere eller gøre tydeligt?</p><div class="preset"><select aria-label="Standardforslag til kvalitetssikring" data-preset-for="quality"><option value="">Vælg et standardforslag…</option><option value="Skeln tydeligt mellem oplysninger, der er dokumenteret i det tilgængelige materiale, dine egne udledninger, antagelser og vurderinger. Gør usikkerhed, manglende eller modstridende information tydelig. Henvis til de kilder eller dele af materialet, der understøtter væsentlige konklusioner, når det er muligt. Opfind ikke fakta, citater eller kilder. Afslut med at pege på de vigtigste forhold, jeg selv bør kontrollere.">Dokumentation, antagelser, kilder og usikkerhed</option><option value="Kontrollér, om svaret faktisk besvarer opgaven, om der er logiske huller eller modstrid, og om væsentlige perspektiver mangler. Peg på forhold, jeg selv bør verificere.">Kritisk gennemgang af resultatet</option></select><button type="button" class="presetBtn" data-apply-preset="quality">Indsæt</button></div><textarea id="quality" placeholder="Angiv, hvad der skal kontrolleres…"></textarea></div>
+<div class="field" data-field="clarification"><label for="clarification">9. Afklaring</label><p class="hint">Hvordan skal AI håndtere manglende eller uklare oplysninger?</p><div class="example">Eksempel: Stil højst to afgørende spørgsmål, før du går videre.</div><div class="preset"><select aria-label="Standardforslag til afklaring" data-preset-for="clarification"><option value="">Vælg et standardforslag…</option><option value="Vurdér først, om informationsgrundlaget er tilstrækkeligt til at løse opgaven. Skeln mellem afgørende mangler og oplysninger, der ikke er nødvendige. Stil kun spørgsmål, hvis manglende oplysninger kan påvirke resultatet væsentligt, og stil højst to afgørende spørgsmål ad gangen. Hvis du kan fortsætte forsvarligt, så gør dine antagelser og usikkerheder tydelige.">Vurdér grundlaget og afklar kun det nødvendige</option><option value="Start med kort at opsummere, hvilke oplysninger du har til rådighed, hvilke væsentlige oplysninger der mangler, og hvilke antagelser du eventuelt må gøre. Forklar, hvordan manglerne kan påvirke resultatet. Stil højst to afgørende afklarende spørgsmål ad gangen. Afvent min gennemgang og godkendelse af dit informationsgrundlag, før du går videre med selve opgaven.">Opsummér informationsgrundlaget og afvent godkendelse</option></select><button type="button" class="presetBtn" data-apply-preset="clarification">Indsæt</button></div><textarea id="clarification" placeholder="Beskriv hvornår AI skal spørge…"></textarea></div>
+</section>
+<section class="panel"><h2>3. Generér og tilpas din prompt</h2><p class="intro">Redigér gerne teksten, før du kopierer den til din AI-assistent.</p>
+<textarea id="finalPrompt" placeholder="Din færdige prompt vises her…" aria-label="Færdig prompt"></textarea>
+<div class="actions">
+<button class="primary" id="generate">Generér færdig prompt</button>
+<button class="secondary" id="copy">Kopiér prompt</button>
+<button class="secondary" id="download">Download som TXT</button>
+<button class="secondary" id="load">Indlæs tidligere prompt</button>
+<button class="clear" id="reset">Nulstil</button>
+<input type="file" id="fileInput" accept=".txt,text/plain" class="hidden" aria-label="Vælg en tidligere gemt promptfil">
+</div>
+<div class="status" id="status" role="status" aria-live="polite"></div><p class="note">Værktøjet sammensætter dine oplysninger til en prompt. Du kan kopiere den, downloade den som en TXT-fil eller senere indlæse en tidligere gemt prompt. Værktøjet sender ikke data til en AI-tjeneste.</p></section>
+</main><footer>Prompt Builder · AI i praksis · Version 1.0</footer>
+<script>
+const fields=[["role","Rolle"],["task","Opgave"],["context","Kontekst"],["purpose","Formål"],["constraints","Rammer"],["method","Metode"],["output","Output"],["quality","Kvalitetssikring"],["clarification","Afklaring"]];
+const advanced=["role","purpose","constraints","method","quality","clarification"];
+function level(){return document.querySelector('input[name=level]:checked').value}
+function updateMode(){document.querySelectorAll("[data-field]").forEach(e=>e.classList.toggle("hidden",level()==="simple"&&advanced.includes(e.dataset.field)))}
+document.querySelectorAll('input[name=level]').forEach(e=>e.addEventListener("change",updateMode));
+document.getElementById("generate").onclick=()=>{
+ const ids=level()==="simple"?["task","context","output"]:fields.map(x=>x[0]);
+ const entries=fields.filter(x=>ids.includes(x[0])).map(x=>[x[1],document.getElementById(x[0]).value.trim()]).filter(x=>x[1]);
+ const status=document.getElementById("status");
+ if(!entries.some(x=>x[0]==="Opgave")){status.textContent="Udfyld som minimum feltet Opgave.";document.getElementById("task").focus();return}
+ let p="Jeg vil gerne have hjælp til følgende opgave.\n"+entries.map(x=>"\n"+x[0]+":\n"+x[1]).join("\n");
+ p+="\n\nHvis der mangler afgørende oplysninger, så gør opmærksom på det og stil kun de spørgsmål, der er nødvendige. Gør relevante antagelser tydelige.";
+ document.getElementById("finalPrompt").value=p;status.textContent="Prompten er genereret. Læs den igennem og tilpas den, før du kopierer den.";
+};
+document.getElementById("copy").onclick=async()=>{const t=document.getElementById("finalPrompt").value,s=document.getElementById("status");if(!t.trim()){s.textContent="Generér først en prompt.";return}try{await navigator.clipboard.writeText(t);s.textContent="Prompten er kopieret."}catch(e){document.getElementById("finalPrompt").select();s.textContent="Markér teksten og kopiér den manuelt."}};
+
+// Download den færdige prompt som en almindelig tekstfil.
+document.getElementById("download").onclick=()=>{
+ const text=document.getElementById("finalPrompt").value.trim();
+ const status=document.getElementById("status");
+ if(!text){status.textContent="Generér først en prompt, eller skriv den i tekstfeltet.";return}
+ const blob=new Blob([text+"\\n"],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ const date=new Date().toISOString().slice(0,10);
+ a.href=url;a.download="prompt-"+date+".txt";
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ status.textContent="Prompten er downloadet som en TXT-fil.";
+};
+
+// Indlæs en tidligere TXT-prompt. Kendte overskrifter fordeles tilbage på builderens felter.
+document.getElementById("load").onclick=()=>document.getElementById("fileInput").click();
+document.getElementById("fileInput").addEventListener("change",async(event)=>{
+ const file=event.target.files[0];
+ const status=document.getElementById("status");
+ if(!file)return;
+ try{
+  const text=await file.text();
+  const labels={"Rolle":"role","Opgave":"task","Kontekst":"context","Formål":"purpose","Rammer":"constraints","Metode":"method","Output":"output","Kvalitetssikring":"quality","Afklaring":"clarification"};
+  const escaped=Object.keys(labels).map(x=>x.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&"));
+  const headingPattern=new RegExp("^(?:"+escaped.join("|")+"):\\s*$","gm");
+  const matches=[...text.matchAll(headingPattern)];
+  let restored=0;
+  if(matches.length){
+   fields.forEach(([id])=>document.getElementById(id).value="");
+   for(let i=0;i<matches.length;i++){
+    const label=matches[i][0].slice(0,-1);
+    const start=matches[i].index+matches[i][0].length;
+    const end=i+1<matches.length?matches[i+1].index:text.length;
+    const value=text.slice(start,end).trim();
+    if(labels[label]&&value){document.getElementById(labels[label]).value=value;restored++}
+   }
+   const hasAdvanced=fields.some(([id])=>["role","purpose","constraints","method","quality","clarification"].includes(id)&&document.getElementById(id).value.trim());
+   document.querySelector('input[value="'+(hasAdvanced?"advanced":"simple")+'"]').checked=true;
+   updateMode();
+   document.getElementById("finalPrompt").value=text.trim();
+   status.textContent=restored+" promptfelter er indlæst. Gennemgå dem, tilpas efter behov, og vælg Generér færdig prompt for at opbygge en ny version.";
+  }else{
+   document.getElementById("finalPrompt").value=text.trim();
+   status.textContent="Filen er indlæst i promptfeltet, men havde ikke Prompt Builders overskrifter. Du kan redigere teksten eller bruge den som udgangspunkt manuelt.";
+  }
+ }catch(error){status.textContent="Filen kunne ikke læses. Prøv en almindelig TXT-fil."}
+ event.target.value="";
+});
+
+document.getElementById("reset").onclick=()=>{
+ const confirmed=window.confirm("Vil du nulstille Prompt Builder?\\n\\nAlle udfyldte felter og den genererede prompt bliver slettet. Denne handling kan ikke fortrydes.\\n\\nVælg Annuller for at beholde dit arbejde.");
+ if(!confirmed){
+  document.getElementById("status").textContent="Nulstilling annulleret. Dit arbejde er bevaret.";
+  return;
+ }
+ fields.forEach(x=>document.getElementById(x[0]).value="");
+ document.getElementById("finalPrompt").value="";
+ document.querySelector('input[value=simple]').checked=true;
+ document.querySelectorAll(".preset select").forEach(s=>s.selectedIndex=0);
+ updateMode();document.getElementById("status").textContent="Felterne er nulstillet.";
+};
+updateMode();
+
+document.querySelectorAll("[data-apply-preset]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const id=button.dataset.applyPreset;
+  const select=document.querySelector('[data-preset-for="'+id+'"]');
+  const field=document.getElementById(id);
+  if(!select.value){document.getElementById("status").textContent="Vælg først et standardforslag.";return}
+  if(field.value.trim()&&!confirm("Feltet indeholder allerede tekst. Vil du erstatte den med standardforslaget?"))return;
+  field.value=select.value;
+  document.getElementById("status").textContent="Standardforslaget er indsat. Du kan frit redigere teksten.";
+  field.focus();
+ });
+});
+</script>
+<section class="about-tool" aria-labelledby="about-tool-heading">
+  <h2 id="about-tool-heading">Om værktøjet</h2>
+  <p>Prompt Builder er udviklet af Brian Lillelund som et praktisk supplement til bogen
+  <strong>AI i praksis – Fra bruger til kompetent AI-bruger</strong>. Bogen præsenterer en
+  praktisk tilgang til at forstå og anvende AI i hverdagen og arbejdslivet. Prompt Builder
+  omsætter bogens arbejde med Prompt Engineering til et konkret værktøj.</p>
+  <p>Læs mere om bog- og værktøjsuniverset på
+  <a href="https://sites.google.com/view/roisystemet" target="_blank" rel="noopener noreferrer">Ro i systemet</a>.</p>
+</section>
+
+</body></html>
