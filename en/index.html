@@ -70,7 +70,7 @@ document.getElementById("generate").onclick=()=>{
  const ids=level()==="simple"?["task","context","output"]:fields.map(x=>x[0]);
  const entries=fields.filter(x=>ids.includes(x[0])).map(x=>[x[1],document.getElementById(x[0]).value.trim()]).filter(x=>x[1]);
  const status=document.getElementById("status");
- if(!entries.some(x=>x[0]==="Opgave")){status.textContent="Please fill in at least the Task field.";document.getElementById("task").focus();return}
+ if(!entries.some(x=>x[0]==="Task")){status.textContent="Please fill in at least the Task field.";document.getElementById("task").focus();return}
  let p="I would like help with the following task.\n"+entries.map(x=>"\n"+x[0]+":\n"+x[1]).join("\n");
  p+="\n\nIf essential information is missing, point this out and ask only the questions that are necessary. Make any relevant assumptions explicit.";
  document.getElementById("finalPrompt").value=p;status.textContent="Your prompt has been generated. Review and refine it before copying.";
