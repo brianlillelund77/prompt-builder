@@ -29,8 +29,21 @@ footer{text-align:center;color:var(--muted);padding:0 15px 25px;font-size:.85rem
 .about-tool{margin-top:2rem;padding:1.1rem 1.25rem;border-top:1px solid #d9e0db;color:#34443c;line-height:1.6;font-size:.95rem}
 .about-tool h2{color:#102E25;margin:0 0 .45rem;font-size:1.1rem}
 .about-tool a{color:#102E25;text-decoration:underline}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.tool-nav{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.tool-nav a,.tool-nav .current{display:inline-block;padding:8px 18px;border:1px solid rgba(255,255,255,.45);border-radius:12px;color:#fff;text-decoration:none;font-size:1rem;line-height:1.5}
+.tool-nav a:hover{background:rgba(255,255,255,.12)}
+.tool-nav .current{background:#fff;border-color:#fff;color:var(--g);font-weight:700}
 </style></head><body>
-<header><div class="wrap"><div>AI IN PRACTICE · DIGITAL TOOL <span style="float:right"><a href="../" style="color:#fff">Dansk</a></span></div><h1>Prompt Builder</h1>
+<header><div class="wrap">
+<div class="topbar"><div>AI IN PRACTICE · DIGITAL TOOL</div><a href="../" style="color:#fff;text-decoration:underline">Dansk</a></div>
+<nav class="tool-nav" aria-label="Digital tools">
+<a class="current" aria-current="page">Prompt Builder</a>
+<a href="https://brianlillelund77.github.io/prompt-builder/checklist/en/">Prompt Quality Checklist</a>
+<a href="https://brianlillelund77.github.io/prompt-builder/iterative/en/">Iterative Prompting</a>
+</nav>
+<h1>Prompt Builder</h1>
 <p class="book-intro">A practical tool from the book <strong>AI in Practice – From User to Competent AI User</strong>. Use the nine prompt elements to build, improve and reuse prompts.</p>
 <p>Build a clear prompt by describing the task, the context and the result you want.</p></div></header>
 <main class="wrap">
