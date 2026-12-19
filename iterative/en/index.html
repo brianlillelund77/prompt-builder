@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iterative Prompting – AI in Practice</title>
+<style>
+:root{--g:#102E25;--o:#CD6844;--ink:#202a25;--muted:#64716b;--line:#dce4df;--pale:#f3f6f3;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8f6;color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}
+header{background:var(--g);color:#fff;padding:28px 20px}
+.wrap{max-width:1400px;margin:auto;padding:0 18px}
+h1{font-size:clamp(1.8rem,4vw,2.5rem);margin:.35rem 0}
+header p{max-width:760px;color:#e5eee9}
+.book-intro{max-width:1170px;width:100%;margin:18px 0;padding:18px 24px;border-left:5px solid var(--o);background:#f4f6f3;border-radius:5px;color:#26352f;font-size:18px}
+.book-intro strong{color:var(--g)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.tool-nav{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.tool-nav a,.tool-nav .current{display:inline-block;padding:8px 18px;border:1px solid rgba(255,255,255,.45);border-radius:12px;color:#fff;text-decoration:none;font-size:1rem;line-height:1.5}
+.tool-nav a:hover{background:rgba(255,255,255,.12)}
+.tool-nav .current{background:#fff;border-color:#fff;color:var(--g);font-weight:700}
+main{max-width:950px;margin:0 auto;padding:25px 18px 60px}
+h2{font-size:23px;margin:0 0 8px;color:var(--g)}
+.help{color:var(--muted);margin:0 0 20px}
+.progress-wrap{background:#e5ebe7;border-radius:20px;height:9px;overflow:hidden;margin:12px 0 8px}
+.progress{height:100%;width:0;background:var(--o);transition:width .2s}
+.progress-label{font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar,.panel{background:#fff;border:1px solid var(--line);border-radius:14px}
+.sidebar{padding:14px;position:sticky;top:14px}
+.stepbtn{width:100%;text-align:left;background:#fff;border:0;border-radius:9px;padding:11px 10px;margin:2px 0;color:var(--ink);cursor:pointer;font:inherit}
+.stepbtn.active{background:#edf3ef;color:var(--g);font-weight:750}
+.stepbtn.done:before{content:"✓ ";color:#28734f;font-weight:800}
+.panel{padding:24px;min-height:570px}
+.step-kicker{color:var(--o);font-weight:750;text-transform:uppercase;font-size:12px;letter-spacing:.07em}
+.help{color:var(--muted);margin:0 0 20px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input[type=text],textarea,select{width:100%;border:1px solid #cbd5cf;border-radius:9px;padding:12px 13px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:118px;resize:vertical}
+textarea.large{min-height:190px}
+.hint{font-size:13px;color:var(--muted);margin-top:5px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+button,.button{border:0;border-radius:9px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--g);color:#fff}
+.secondary{background:#edf2ee;color:var(--g);border:1px solid #d5dfd8}
+.accent{background:var(--o);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.iteration-card{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;background:#fbfcfb}
+.iteration-card.current{border:2px solid var(--o)}
+.iteration-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.badge{font-size:12px;border-radius:20px;background:#edf2ee;padding:4px 9px;color:var(--g);font-weight:700}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.summary-box{background:var(--pale);padding:14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{font-size:13px;color:var(--muted)}
+.hidden{display:none!important}
+.notice{padding:12px 14px;background:#fff7f2;border-left:4px solid var(--o);border-radius:5px;margin:14px 0}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px;line-height:1.8}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static}.row,.summary-grid{grid-template-columns:1fr}.panel{padding:18px}}
+@media print{header,.sidebar,.actions,.no-print,footer{display:none!important}body{background:#fff}main{max-width:none;margin:0;padding:0}.layout{display:block}.panel{border:0;padding:0}.step{display:block!important;page-break-after:always}.iteration-card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="topbar"><div class="brand">AI IN PRACTICE · DIGITAL TOOL</div><a href="../" style="color:#fff;text-decoration:none;font-weight:700">Dansk</a></div>
+  <nav class="tool-nav" aria-label="Digital tools">
+    <a href="https://brianlillelund77.github.io/prompt-builder/en/">Prompt Builder</a>
+    <a href="https://brianlillelund77.github.io/prompt-builder/checklist/en/">Prompt Quality Checklist</a>
+    <span class="current" aria-current="page">Iterative Prompting</span>
+  </nav>
+  <h1>Iterative Prompting</h1>
+  <div class="book-intro">A practical tool from the book <strong>AI in Practice – From User to Competent AI User</strong>. Work systematically to improve AI responses through dialogue – from the first prompt to a result you consider good enough.</div>
+  <p>Work in repeated cycles: prompt, result, evaluation, adjustment and a new result. You decide when the result is good enough for its intended purpose.</p>
+</div></header>
+<main>
+<div class="progress-label"><span id="progressText">Step 1 of 7</span><span id="saveState">Saved automatically on this device</span></div>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+<div class="layout">
+<aside class="sidebar no-print">
+  <h3>Your workflow</h3>
+  <div id="stepNav"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+  <h3>Iterations</h3>
+  <div id="iterationNav"></div>
+  <button class="secondary" style="width:100%;margin-top:8px" id="newIterationSide">＋ Add iteration</button>
+  <p class="small">You can return to earlier iterations and continue from there. Previous versions are preserved.</p>
+</aside>
+<section class="panel">
+  <div id="stepContent"></div>
+  <div class="actions no-print" id="stepActions">
+    <button class="secondary" id="backBtn">← Back</button>
+    <button class="primary" id="nextBtn">Next step →</button>
+  </div>
+</section>
+</div>
+<div class="panel no-print" style="margin-top:20px">
+  <h3>Save, resume or export</h3>
+  <p class="small">Your work is saved automatically in your browser’s local storage. It is not sent to a server. Export a project file if you want to move your work to another device or browser.</p>
+  <div class="actions">
+    <button class="secondary" id="exportJson">Download workflow (.json)</button>
+    <button class="secondary" id="importJson">Load workflow (.json)</button>
+    <button class="secondary" id="exportWord">Export to Word</button>
+    <button class="secondary" id="printPdf">Print / save as PDF</button>
+    <button class="secondary" id="exportTxt">Download as text (.txt)</button>
+    <button class="secondary" id="reset">Reset workflow</button>
+    <input id="fileInput" type="file" accept=".json,application/json" class="hidden">
+  </div>
+</div>
+<footer><div><strong>Iterative Prompting · AI in Practice · Version 1.0</strong></div><div>Developed as a companion to <strong>AI in Practice – From User to Competent AI User</strong> by Brian Lillelund.</div></footer>
+</main>
+<script>
+const steps=[
+ {title:"Define the task",desc:"Start by describing what you want to achieve. You do not need to know every detail yet.",fields:[
+  ["goal","What do you want to achieve?","Describe the task or the result you want to create.","textarea"],
+  ["success","When is the result good enough?","What will the result be used for? Which considerations are especially important?","textarea"]
+ ]},
+ {title:"Initial prompt",desc:"Write the first instruction you want to try in your AI tool.",fields:[
+  ["prompt","Initial prompt","Enter or write your prompt here. You can also build it in Prompt Builder and copy it here.","large"]
+ ]},
+ {title:"Initial result",desc:"Copy the AI response here. This tool is not connected to an AI model; you work in your usual AI tool.",fields:[
+  ["result","AI’s first response","Paste the full AI response or the relevant parts.","large"]
+ ]},
+ {title:"Evaluate the result",desc:"Evaluate the result critically. An AI response is not automatically correct just because it sounds convincing.",fields:[
+  ["good","What works well?","Which parts are relevant or useful?","textarea"],
+  ["missing","What is missing or not working?","Consider errors, gaps, irrelevant suggestions, assumptions and uncertainties.","textarea"],
+  ["check","What needs to be investigated or checked?","Are there any facts, claims or conclusions that should be verified?","textarea"]
+ ]},
+ {title:"Adjust the prompt",desc:"Decide what needs to change. This may be the instruction itself, the context or the information provided.",fields:[
+  ["adjustment","What will you change – and why?","Describe the specific changes you intend to make.","textarea"],
+  ["nextPrompt","Your revised prompt","Write the revised instruction. You can also ask AI to continue from its previous response and specify what needs to change.","large"]
+ ]},
+ {title:"New result",desc:"Send the revised prompt to AI and paste the new response. Repeat the process if needed.",fields:[
+  ["newResult","AI’s new response","Paste AI’s response to the revised prompt.","large"],
+  ["comparison","What has changed compared with the previous result?","Describe the most important improvements or any new problems.","textarea"]
+ ]},
+ {title:"Conclude and learn",desc:"Assess whether the result is sufficient for its purpose. You – not AI – decide whether it can be used.",fields:[
+  ["finalAssessment","Is the result good enough for its purpose?","Explain your assessment. What remains uncertain or incomplete?","textarea"],
+  ["learning","What have you learned?","What made the biggest difference? What will you do differently next time?","textarea"]
+ ]}
+];
+const blankIteration=()=>({prompt:"",result:"",good:"",missing:"",check:"",adjustment:"",nextPrompt:"",newResult:"",comparison:""});
+let data={title:"",goal:"",success:"",iterations:[blankIteration()],current:0,step:0,finalAssessment:"",learning:""};
+let step=0;
+const $=id=>document.getElementById(id);
+function current(){return data.iterations[data.current]}
+function save(){try{localStorage.setItem("aiip_iterative_en_v1",JSON.stringify(data));$("saveState").textContent="Saved locally ✓";}catch(e){$("saveState").textContent="Could not save automatically";}}
+function load(){try{const x=localStorage.getItem("aiip_iterative_en_v1");if(x){const parsed=JSON.parse(x);if(parsed&&Array.isArray(parsed.iterations)&&parsed.iterations.length)data=parsed;}}catch(e){}}
+function renderNav(){
+ $("stepNav").innerHTML=steps.map((s,i)=>`<button class="stepbtn ${i===step?'active':''} ${isDone(i)?'done':''}" data-step="${i}">${i+1}. ${s.title}</button>`).join("");
+ document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{step=+b.dataset.step;render()});
+ $("iterationNav").innerHTML=data.iterations.map((it,i)=>`<button class="stepbtn ${i===data.current?'active':''}" data-it="${i}">Iteration ${i+1}${i===data.current?' · active':''}</button>`).join("");
+ document.querySelectorAll("[data-it]").forEach(b=>b.onclick=()=>{data.current=+b.dataset.it;step=1;save();render()});
+}
+function isDone(i){if(i===0)return !!(data.goal&&data.success);if(i===6)return !!(data.finalAssessment||data.learning);return !!(current()[steps[i].fields[0][0]]);}
+function fieldHtml(f){const [key,label,hint,type]=f;let val=key==="goal"||key==="success"?data[key]:key==="finalAssessment"||key==="learning"?data[key]:current()[key];return `<label for="f_${key}">${label}</label><textarea id="f_${key}" class="${type==='large'?'large':''}" placeholder="${hint.replace(/"/g,'&quot;')}">${escapeHtml(val||"")}</textarea><div class="hint">${hint}</div>`}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function bindFields(){steps[step].fields.forEach(([key])=>{const el=$("f_"+key);if(el)el.addEventListener("input",()=>{if(key==="goal"||key==="success"||key==="finalAssessment"||key==="learning")data[key]=el.value;else current()[key]=el.value;save();renderNav();});});}
+function render(){
+ renderNav();
+ $("progress").style.width=((step+1)/steps.length*100)+"%";
+ $("progressText").textContent=`Step ${step+1} of ${steps.length}`;
+ const s=steps[step];
+ let extra="";
+ if(step===0)extra=`<label for="projectTitle">Workflow name (optional)</label><input id="projectTitle" type="text" value="${escapeHtml(data.title)}" placeholder="E.g. Project plan – first draft"><div class="hint">Give your workflow a name so it is easier to find later.</div>`;
+ if(step===5)extra+=`<div class="notice">You can continue with another iteration. The previous prompt and result will be preserved.</div><button class="secondary no-print" id="addIterationInline">＋ Start next iteration</button>`;
+ if(step===6)extra+=summaryHtml();
+ $("stepContent").innerHTML=`<div class="step-kicker">Trin ${step+1} · ${step===1||step===2||step===3||step===4||step===5?'Iteration '+(data.current+1):'Arbejdsforløb'}</div><h2>${s.title}</h2><p class="help">${s.desc}</p>${extra}${s.fields.map(fieldHtml).join("")}`;
+ if($("projectTitle"))$("projectTitle").oninput=e=>{data.title=e.target.value;save()};
+ if($("addIterationInline"))$("addIterationInline").onclick=addIteration;
+ bindFields();
+ $("backBtn").disabled=step===0;
+ $("nextBtn").textContent=step===6?"Back to task":"Next step →";
+ $("nextBtn").onclick=()=>{step=step===6?0:Math.min(6,step+1);render()};
+}
+function summaryHtml(){return `<h3 style="margin-top:24px">Overview of iterations</h3>${data.iterations.map((it,i)=>`<div class="iteration-card ${i===data.current?'current':''}"><div class="iteration-head"><strong>Iteration ${i+1}</strong><span class="badge">${i===data.current?'Active':'Previous'}</span></div><p><strong>Prompt:</strong> ${escapeHtml((it.prompt||it.nextPrompt||"Not completed").slice(0,260))}</p><p><strong>Result:</strong> ${escapeHtml((it.newResult||it.result||"Not completed").slice(0,260))}</p><p><strong>Evaluation:</strong> ${escapeHtml((it.missing||"Not completed").slice(0,200))}</p><button class="secondary no-print" data-edit="${i}">Go to iteration ${i+1}</button></div>`).join("")}<h3>First and latest result</h3><div class="summary-grid"><div class="summary-box"><strong>Initial result</strong><br>${escapeHtml(data.iterations[0].result||"Not completed")}</div><div class="summary-box"><strong>Latest result</strong><br>${escapeHtml(current().newResult||current().result||"Not completed")}</div></div>`}
+document.addEventListener("click",e=>{if(e.target.matches("[data-edit]")){data.current=+e.target.dataset.edit;step=1;render();}});
+function addIteration(){const old=current();if(!old.newResult&&!old.result&&!old.nextPrompt){if(!confirm("The current iteration does not appear to be complete. Do you want to create a new one anyway?"))return;}data.iterations.push(blankIteration());data.current=data.iterations.length-1;step=1;save();render();}
+$("backBtn").onclick=()=>{step=Math.max(0,step-1);render()};
+$("newIterationSide").onclick=addIteration;
+$("exportJson").onclick=()=>download("iterative_prompting_workflow.json",JSON.stringify(data,null,2),"application/json");
+$("importJson").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.iterations)||!x.iterations.length)throw Error();data=x;step=0;save();render();alert("The workflow has been loaded.");}catch(err){alert("The file could not be loaded. Check that it is a valid workflow file.");}e.target.value="";};
+function reportText(){let out=`ITERATIVE PROMPTING – AI IN PRACTICE\n${data.title||"Workflow"}\n\nTASK\n${data.goal}\n\nCRITERIA FOR A GOOD RESULT\n${data.success}\n`;data.iterations.forEach((it,i)=>{out+=`\n\nITERATION ${i+1}\nInitial prompt:\n${it.prompt}\n\nAI result:\n${it.result}\n\nWhat works well:\n${it.good}\n\nGaps and problems:\n${it.missing}\n\nItems to check:\n${it.check}\n\nAdjustment and rationale:\n${it.adjustment}\n\nRevised prompt:\n${it.nextPrompt}\n\nNew result:\n${it.newResult}\n\nComparison:\n${it.comparison}\n`;});out+=`\n\nFINAL ASSESSMENT\n${data.finalAssessment}\n\nLEARNING\n${data.learning}\n`;return out;}
+$("exportTxt").onclick=()=>download("iterative_prompting_arbejdsforloeb.txt",reportText(),"text/plain;charset=utf-8");
+$("exportWord").onclick=()=>{const content=reportText().replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>");download("iterative_prompting_arbejdsforloeb.doc","<html><meta charset='utf-8'><body style='font-family:Arial'><h1>Iterative Prompting</h1>"+content+"</body></html>","application/msword");};
+$("printPdf").onclick=()=>window.print();
+$("reset").onclick=()=>{if(confirm("Do you want to reset the entire workflow? If you have not exported it, you will lose the information saved in this browser.")){data={title:"",goal:"",success:"",iterations:[blankIteration()],current:0,step:0,finalAssessment:"",learning:""};step=0;save();render();}};
+function download(name,content,type){const blob=new Blob([content],{type});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);}
+load();step=0;render();
+</script>
+</body>
+</html>
