@@ -16,6 +16,9 @@ textarea:focus{outline:3px solid #cd684433;border-color:var(--o)}#finalPrompt{mi
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}button{padding:11px 16px;border:0;border-radius:8px;font:inherit;font-weight:650;cursor:pointer}
 .primary{background:var(--g);color:white}.secondary{background:#edf2ee;color:var(--g)}.clear{background:white;color:#713d32;border:1px solid #e6d5d0}
 .status{color:var(--g);min-height:1.5em;margin-top:8px}.hidden{display:none!important}
+.professional-options{background:#f4f6f3;border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0}
+.professional-options label{display:block;font-weight:400;margin:7px 0}
+.professional-options input{margin-right:7px}
 footer{text-align:center;color:var(--muted);padding:0 15px 25px;font-size:.85rem}
 @media(max-width:600px){.panel{padding:16px}.actions button{width:100%}}
 
@@ -30,7 +33,7 @@ footer{text-align:center;color:var(--muted);padding:0 15px 25px;font-size:.85rem
 .about-tool h2{color:#102E25;margin:0 0 .45rem;font-size:1.1rem}
 .about-tool a{color:#102E25;text-decoration:underline}
 .tool-nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 18px}.tool-nav a{display:inline-block;padding:7px 12px;border:1px solid #ffffff66;border-radius:7px;color:#fff;text-decoration:none;font-size:.92rem}.tool-nav a:hover{background:#ffffff18}.tool-nav a.active{background:#fff;color:var(--g);font-weight:700}
-</style></head><body>
+.role-explainer{color:#66736e;font-size:.92em;font-weight:400;}\n</style></head><body>
 <header><div class="wrap"><div>AI I PRAKSIS · DIGITALT VÆRKTØJ <span style="float:right"><a href="/prompt-builder/en/" style="color:#fff">English</a></span></div>
 <nav class="tool-nav" aria-label="Digitale værktøjer"><a class="active" href="/prompt-builder/" aria-current="page">Prompt Builder</a><a href="/prompt-builder/checklist/">Prompt Quality Checklist</a><a href="/prompt-builder/iterative/">Iterative Prompting</a></nav>
 <h1>Prompt Builder</h1>
@@ -39,15 +42,34 @@ footer{text-align:center;color:var(--muted);padding:0 15px 25px;font-size:.85rem
 <main class="wrap">
 <section class="panel"><h2>1. Vælg arbejdsform</h2><p class="intro">Start enkelt, eller brug alle ni elementer, når opgaven kræver mere præcision.</p>
 <div class="mode"><label><input type="radio" name="level" value="simple" checked> <b>Enkel</b><br><small>Opgave, kontekst og output</small></label>
-<label><input type="radio" name="level" value="advanced"> <b>Avanceret</b><br><small>Alle ni prompt-elementer</small></label></div></section>
+<label><input type="radio" name="level" value="advanced"> <b>Avanceret</b><br><small>Alle ni prompt-elementer</small></label>
+<label><input type="radio" name="level" value="professional"> <b>Professionel</b><br><small>Til komplekse opgaver, hvor du ønsker kritisk sparring, systematisk analyse og faglige metoder</small></label></div></section>
 <section class="panel"><h2>2. Beskriv din opgave</h2><p class="intro">Du behøver ikke udfylde alle felter. Skriv det, du ved, og lad resten stå tomt. I nogle felter kan du også vælge et standardforslag og tilpasse det.</p>
-<div class="field" data-field="role"><label for="role">1. Rolle</label><p class="hint">Hvilket perspektiv eller hvilken arbejdsform skal AI anvende?</p><div class="example">Eksempel: Arbejd som en erfaren projektplanlægger, der hjælper med at skabe overblik.</div><div class="preset"><select aria-label="Standardforslag til rolle" data-preset-for="role"><option value="">Vælg et standardforslag…</option><option value="Arbejd som en analytisk og konstruktiv sparringspartner. Tilpas perspektiv og detaljeringsniveau til opgaven, og vær tydelig om begrænsninger.">Analytisk og konstruktiv sparringspartner</option><option value="Arbejd som en kritisk sparringspartner. Undersøg mine antagelser, peg på svagheder, og foreslå relevante alternativer uden blot at give mig ret.">Kritisk sparringspartner</option></select><button type="button" class="presetBtn" data-apply-preset="role">Indsæt</button></div><textarea id="role" placeholder="Beskriv den ønskede rolle eller tilgang…"></textarea></div>
-<div class="field"><label for="task">2. Opgave</label><p class="hint">Hvad skal AI konkret hjælpe dig med?</p><div class="example">Eksempel: Udarbejd et forslag til en projektplan for udvikling af et nyt produkt.</div><textarea id="task" placeholder="Beskriv opgaven så konkret som muligt…"></textarea></div>
+<div class="field" data-field="role"><label for="role">1. Rolle</label><p class="hint">Hvilket perspektiv eller hvilken arbejdsform skal AI anvende?</p><div class="example">Eksempel: Arbejd som en erfaren projektplanlægger, der hjælper med at skabe overblik.</div><div class="preset" data-role-presets><select aria-label="Standardforslag til rolle" data-preset-for="role"><option value="">Vælg et standardforslag…</option><option value="Arbejd som en analytisk og konstruktiv sparringspartner. Tilpas perspektiv og detaljeringsniveau til opgaven, og vær tydelig om begrænsninger.">Analytisk og konstruktiv sparringspartner</option><option value="Arbejd som en kritisk sparringspartner. Undersøg mine antagelser, peg på svagheder, og foreslå relevante alternativer uden blot at give mig ret.">Kritisk sparringspartner</option></select><button type="button" class="presetBtn" data-apply-preset="role">Indsæt</button></div>
+<div class="professional-options hidden" id="professionalRoles"><p class="hint"><strong>AI-roller</strong> – vælg én eller flere roller, som tilsammen beskriver den funktion, AI skal udfylde. Du kan også supplere med din egen rollebeskrivelse nedenfor.</p>
+<label><input type="checkbox" name="proRole" value="Assistent: Hjælp med at løse opgaven effektivt og tilpas svaret til formålet."> Assistent <span class="role-explainer">(hjælper med at løse opgaven effektivt)</span></label>
+<label><input type="checkbox" name="proRole" value="Sparringspartner: Tilfør nye perspektiver, undersøg mine antagelser og udfordr mine vurderinger konstruktivt."> Sparringspartner <span class="role-explainer">(tilfører perspektiver og udfordrer dine antagelser)</span></label>
+<label><input type="checkbox" name="proRole" value="Kritiker: Identificér svagheder, fejl, mangler og modargumenter. Undgå blot at bekræfte mine synspunkter."> Kritiker <span class="role-explainer">(finder svagheder, fejl og mangler)</span></label>
+<label><input type="checkbox" name="proRole" value="Kvalitetssikrer: Kontrollér kvalitet, konsistens, fuldstændighed og sporbarhed. Gør usikkerheder tydelige."> Kvalitetssikrer <span class="role-explainer">(kontrollerer kvalitet, konsistens og fuldstændighed)</span></label></div>
+<textarea id="role" placeholder="Beskriv eventuelt en ekstra eller brugerdefineret rolle…"></textarea></div>
+<div class="field"><label for="task">2. Opgave</label><p class="hint">Hvad skal AI konkret hjælpe dig med?</p><div class="example">Eksempel: Udarbejd et forslag til en projektplan for udvikling af et nyt produkt.</div><div class="preset"><select aria-label="Eksempler på opgaver" data-preset-for="task"><option value="">Vælg et eksempel på en opgave…</option><option value="Analyser de vigtigste årsager til, at et projekt er forsinket.">Analyse: Undersøg årsager til et problem</option><option value="Udarbejd en projektplan for udvikling af et nyt produkt.">Planlægning: Udarbejd en projektplan</option><option value="Identificér mulige løsninger på et teknisk problem, og vurder deres fordele og ulemper.">Problemløsning: Find og vurder løsninger</option><option value="Sammenlign tre løsningsmuligheder, og vurder deres fordele, ulemper og konsekvenser.">Beslutningsstøtte: Sammenlign muligheder</option><option value="Udarbejd et professionelt oplæg, der formidler de vigtigste budskaber til en bestemt målgruppe.">Kommunikation: Udarbejd et oplæg</option><option value="Forklar et komplekst fagligt emne, så jeg opnår en grundlæggende forståelse af det.">Læring: Forklar et fagligt emne</option></select><button type="button" class="presetBtn" data-apply-preset="task">Indsæt</button></div><textarea id="task" placeholder="Beskriv opgaven så konkret som muligt…"></textarea></div>
 <div class="field"><label for="context">3. Kontekst</label><p class="hint">Hvilke oplysninger, hvilken baggrund og hvilke kilder skal AI kende?</p><div class="example">Eksempel: Projektet løber over seks måneder og involverer et tværfagligt team på otte personer.</div><p class="note"><strong>Husk dokumenter:</strong> Hvis AI skal bruge rapporter, PDF-filer, regneark eller andre dokumenter, skal du normalt selv vedhæfte eller uploade dem i den AI-tjeneste, du bruger. Prompt Builder overfører ikke filer. Skriv gerne, hvilke dokumenter AI skal gennemgå, og kontrollér, at de er vedhæftet og tilgængelige for AI.</p><div class="preset"><select aria-label="Standardforslag til kontekst" data-preset-for="context"><option value="">Vælg et standardforslag…</option><option value="Jeg vedhæfter de relevante dokumenter og kilder i AI-tjenesten. Gennemgå først materialet, og lav en kort samlet oversigt over hovedpunkter, vigtige oplysninger, eventuelle modstridende udsagn og manglende information. Skeln mellem, hvad der fremgår direkte af materialet, og hvad du udleder. Afvent min gennemgang og godkendelse af oversigten, før du fortsætter med selve analysen.">Gennemgå dokumenter og afvent min godkendelse</option></select><button type="button" class="presetBtn" data-apply-preset="context">Indsæt</button></div><textarea id="context" placeholder="Beskriv baggrunden, relevante oplysninger og dokumenter, som du vil give AI adgang til…"></textarea></div>
-<div class="field" data-field="purpose"><label for="purpose">4. Formål</label><p class="hint">Hvad skal resultatet bruges til?</p><textarea id="purpose" placeholder="Beskriv formålet…"></textarea></div>
-<div class="field" data-field="constraints"><label for="constraints">5. Rammer</label><p class="hint">Hvilke krav, begrænsninger eller prioriteringer gælder?</p><textarea id="constraints" placeholder="Angiv krav og begrænsninger…"></textarea></div>
-<div class="field" data-field="method"><label for="method">6. Metode</label><p class="hint">Hvordan skal AI gribe opgaven an? Vælg en struktureret arbejdsproces, eller bed AI undersøge og sammenligne forskellige muligheder.</p><div class="preset"><select aria-label="Standardforslag til metode" data-preset-for="method"><option value="">Vælg et standardforslag…</option><option value="Arbejd med opgaven gennem en struktureret proces. Skab først et samlet overblik, opdel derefter opgaven i relevante dele, og arbejd systematisk med delene, før du samler dem i et resultat. Forklar kort de vigtigste trin og valg undervejs.">Struktureret fremgangsmåde</option><option value="Undersøg problemstillingen fra flere relevante perspektiver. Identificér mulige løsninger eller tilgange, og sammenlign dem med tydelige fordele, ulemper og konsekvenser. Afslut med en begrundet vurdering af mulighederne.">Analyse og sammenligning</option></select><button type="button" class="presetBtn" data-apply-preset="method">Indsæt</button></div><textarea id="method" placeholder="Beskriv en ønsket fremgangsmåde…"></textarea></div>
-<div class="field"><label for="output">7. Output</label><p class="hint">Hvordan skal svaret struktureres og præsenteres?</p><div class="example">Eksempel: En tabel med aktiviteter, ansvar, milepæle og risici.</div><textarea id="output" placeholder="Beskriv format og detaljeringsniveau…"></textarea></div>
+<div class="field" data-field="purpose"><label for="purpose">4. Formål</label><p class="hint">Hvad skal resultatet bruges til?</p><div class="preset"><select aria-label="Eksempler på formål" data-preset-for="purpose"><option value="">Vælg et formål…</option><option value="Skab en bedre forståelse af emnet og de vigtigste sammenhænge.">Forståelse: Opnå indsigt i et emne</option><option value="Undersøg problemstillingen, og identificér de vigtigste forhold.">Analyse: Få et bedre overblik</option><option value="Giv mig et grundlag for at træffe en velbegrundet beslutning.">Beslutningsstøtte: Træf en velbegrundet beslutning</option><option value="Hjælp mig med at finde og vurdere mulige løsninger.">Problemløsning: Vurdér mulige løsninger</option><option value="Skab overblik over aktiviteter, ressourcer, ansvar og tidsplan.">Planlægning: Skab overblik og retning</option><option value="Identificér muligheder for at forbedre det eksisterende.">Kvalitetsforbedring: Find forbedringsmuligheder</option><option value="Gør resultatet egnet til at formidle til den valgte målgruppe.">Kommunikation: Formidl resultatet</option><option value="Hjælp mig med at udvikle min viden og mine kompetencer inden for emnet.">Læring: Udvikl viden og kompetencer</option></select><button type="button" class="presetBtn" data-apply-preset="purpose">Indsæt</button></div><textarea id="purpose" placeholder="Beskriv formålet…"></textarea></div>
+<div class="field" data-field="constraints"><label for="constraints">5. Rammer</label><p class="hint">Hvilke krav, begrænsninger eller prioriteringer gælder?</p><div class="preset"><select aria-label="Eksempler på rammer" data-preset-for="constraints"><option value="">Vælg en standardramme…</option><option value="Overhold den fastlagte tidsramme, og gør opmærksom på aktiviteter, der kan påvirke tidsplanen.">Tid: Overhold den fastlagte tidsramme</option><option value="Tag højde for det tilgængelige budget, og synliggør væsentlige omkostninger.">Budget: Tag højde for budgettet</option><option value="Tag udgangspunkt i de tilgængelige ressourcer og kompetencer.">Ressourcer: Anvend tilgængelige ressourcer</option><option value="Hold løsningen inden for det beskrevne omfang, og synliggør forslag, der kræver udvidelser.">Omfang: Hold fokus på det aftalte omfang</option><option value="Prioritér de vigtigste aktiviteter, og undgå unødvendig kompleksitet.">Prioritering: Fokusér på det vigtigste</option><option value="Overhold relevante krav, standarder og interne retningslinjer.">Krav: Overhold relevante krav og standarder</option><option value="Gør resultatet kortfattet, overskueligt og let at anvende i praksis.">Format: Gør resultatet let at anvende</option><option value="Tag udgangspunkt i det vedhæftede materiale, og gør eventuelle antagelser tydelige.">Dokumentation: Brug det vedhæftede materiale</option></select><button type="button" class="presetBtn" data-apply-preset="constraints">Indsæt</button></div><textarea id="constraints" placeholder="Angiv krav og begrænsninger…"></textarea></div>
+<div class="field" data-field="method"><label for="method">6. Arbejdsproces</label><p class="hint">Hvordan skal AI overordnet gribe opgaven an? Vælg en arbejdsproces, der passer til opgaven.</p><div class="preset"><select aria-label="Standardforslag til metode" data-preset-for="method"><option value="">Vælg et standardforslag…</option><option value="Arbejd med opgaven gennem en struktureret proces. Skab først et samlet overblik, opdel derefter opgaven i relevante dele, og arbejd systematisk med delene, før du samler dem i et resultat. Forklar kort de vigtigste trin og valg undervejs.">Struktureret fremgangsmåde (systematisk gennemgang trin for trin)</option><option value="Undersøg problemstillingen fra flere relevante perspektiver. Identificér mulige løsninger eller tilgange, og sammenlign dem med tydelige fordele, ulemper og konsekvenser. Afslut med en begrundet vurdering af mulighederne.">Analyse og sammenligning (undersøg og sammenlign flere muligheder)</option><option value="Undersøg problemet systematisk. Afgræns problemet, identificér mulige årsager, undersøg de mest sandsynlige grundårsager, og vurder derefter relevante løsninger. Forklar sammenhængen mellem problem, årsag og foreslået løsning.">Trinvis problemløsning (find årsagen til et problem og arbejd frem mod en løsning)</option><option value="Udforsk emnet åbent og kreativt. Generér flere forskellige idéer og alternative perspektiver, også løsninger der udfordrer de gængse antagelser. Vurder efterfølgende idéernes relevans og potentiale.">Kreativ udforskning (udvikl nye idéer og alternative perspektiver)</option></select><button type="button" class="presetBtn" data-apply-preset="method">Indsæt</button></div>
+<div class="professional-options hidden" id="professionalMethods"><p class="hint"><strong>Analysemetoder</strong> – vælg eventuelt faglige analysemetoder, som AI skal anvende som en del af arbejdsprocessen. Flere metoder kan kombineres.</p>
+<label><input type="checkbox" name="proMethod" value="Devil's Advocate: Forsøg aktivt at argumentere imod den foreslåede løsning, og identificér de stærkeste modargumenter."> Devil's Advocate</label>
+<label><input type="checkbox" name="proMethod" value="Critical Review: Gennemgå materialet kritisk for svagheder, mangler, inkonsistenser og uunderbyggede konklusioner."> Critical Review</label>
+<label><input type="checkbox" name="proMethod" value="Root Cause Analysis: Undersøg de grundlæggende årsager til problemet frem for kun at beskrive symptomerne."> Root Cause Analysis</label>
+<label><input type="checkbox" name="proMethod" value="SWOT: Undersøg styrker, svagheder, muligheder og trusler ved den aktuelle løsning eller situation."> SWOT</label>
+<label><input type="checkbox" name="proMethod" value="Socratic Questioning: Brug målrettede, kritiske spørgsmål til at undersøge mine antagelser og styrke min argumentation."> Socratic Questioning</label>
+<label><input type="checkbox" name="proMethod" value="Risk Assessment: Identificér, vurder og prioritér relevante risici, herunder sandsynlighed, konsekvens og usikkerhed."> Risk Assessment</label>
+<label><input type="checkbox" name="proMethod" value="Decision Analysis: Sammenlign alternativer ud fra tydelige kriterier, vægtninger, begrænsninger og konsekvenser."> Decision Analysis</label>
+<label><input type="checkbox" name="proMethod" value="FMEA: Analysér potentielle fejlmuligheder, deres årsager og virkninger, og prioritér behovet for handling."> FMEA</label>
+<label><input type="checkbox" name="proMethod" value="Requirements Review: Gennemgå krav for uklarheder, konflikter, mangler, verificerbarhed og sporbarhed."> Requirements Review</label>
+<label><input type="checkbox" name="proMethod" value="Multi-Perspective Analysis: Undersøg problemstillingen fra flere relevante faglige perspektiver, og analysér afhængigheder, konflikter og trade-offs."> Multi-Perspective Analysis</label></div>
+<textarea id="method" placeholder="Beskriv eventuelt en ekstra eller brugerdefineret arbejdsproces…"></textarea></div>
+<div class="field"><label for="output">7. Output</label><p class="hint">Hvordan skal svaret struktureres og præsenteres?</p><div class="example">Eksempel: En tabel med aktiviteter, ansvar, milepæle og risici.</div><div class="preset"><select aria-label="Standardforslag til output" data-preset-for="output"><option value="">Vælg et outputformat…</option><option value="Præsenter svaret som en sammenhængende tekst med en tydelig struktur og relevante overskrifter.">Løbende tekst (sammenhængende forklaring eller beskrivelse)</option><option value="Præsenter de vigtigste pointer i en kort og overskuelig punktliste.">Punktliste (kort og overskuelig præsentation af hovedpunkter)</option><option value="Præsenter informationen i en overskuelig tabel med relevante kolonner.">Tabel (struktureret oversigt eller sammenligning)</option><option value="Udarbejd en trinvis vejledning, hvor handlingerne præsenteres i den rækkefølge, de skal udføres.">Trinvis vejledning (praktisk vejledning trin for trin)</option><option value="Udarbejd en projektplan med aktiviteter, ansvar, tidsplan og milepæle.">Projektplan (aktiviteter, ansvar, tidsplan og milepæle)</option><option value="Udarbejd en rapport med baggrund, analyse, væsentlige fund, konklusioner og anbefalinger.">Rapport (detaljeret analyse med konklusioner og anbefalinger)</option><option value="Udarbejd en handlingsplan med konkrete handlinger, prioriteringer, ansvar og næste skridt.">Handlingsplan (konkrete handlinger, prioriteringer og næste skridt)</option><option value="Strukturér indholdet som en præsentation med tydelige afsnit eller forslag til slides og hovedbudskaber.">Præsentation (indhold opdelt i overskuelige afsnit eller slides)</option></select><button type="button" class="presetBtn" data-apply-preset="output">Indsæt</button></div><textarea id="output" placeholder="Beskriv format og detaljeringsniveau…"></textarea></div>
 <div class="field" data-field="quality"><label for="quality">8. Kvalitetssikring</label><p class="hint">Hvad skal AI kontrollere eller gøre tydeligt?</p><div class="preset"><select aria-label="Standardforslag til kvalitetssikring" data-preset-for="quality"><option value="">Vælg et standardforslag…</option><option value="Skeln tydeligt mellem oplysninger, der er dokumenteret i det tilgængelige materiale, dine egne udledninger, antagelser og vurderinger. Gør usikkerhed, manglende eller modstridende information tydelig. Henvis til de kilder eller dele af materialet, der understøtter væsentlige konklusioner, når det er muligt. Opfind ikke fakta, citater eller kilder. Afslut med at pege på de vigtigste forhold, jeg selv bør kontrollere.">Dokumentation, antagelser, kilder og usikkerhed</option><option value="Kontrollér, om svaret faktisk besvarer opgaven, om der er logiske huller eller modstrid, og om væsentlige perspektiver mangler. Peg på forhold, jeg selv bør verificere.">Kritisk gennemgang af resultatet</option></select><button type="button" class="presetBtn" data-apply-preset="quality">Indsæt</button></div><textarea id="quality" placeholder="Angiv, hvad der skal kontrolleres…"></textarea></div>
 <div class="field" data-field="clarification"><label for="clarification">9. Afklaring</label><p class="hint">Hvordan skal AI håndtere manglende eller uklare oplysninger?</p><div class="example">Eksempel: Stil højst to afgørende spørgsmål, før du går videre.</div><div class="preset"><select aria-label="Standardforslag til afklaring" data-preset-for="clarification"><option value="">Vælg et standardforslag…</option><option value="Vurdér først, om informationsgrundlaget er tilstrækkeligt til at løse opgaven. Skeln mellem afgørende mangler og oplysninger, der ikke er nødvendige. Stil kun spørgsmål, hvis manglende oplysninger kan påvirke resultatet væsentligt, og stil højst to afgørende spørgsmål ad gangen. Hvis du kan fortsætte forsvarligt, så gør dine antagelser og usikkerheder tydelige.">Vurdér grundlaget og afklar kun det nødvendige</option><option value="Start med kort at opsummere, hvilke oplysninger du har til rådighed, hvilke væsentlige oplysninger der mangler, og hvilke antagelser du eventuelt må gøre. Forklar, hvordan manglerne kan påvirke resultatet. Stil højst to afgørende afklarende spørgsmål ad gangen. Afvent min gennemgang og godkendelse af dit informationsgrundlag, før du går videre med selve opgaven.">Opsummér informationsgrundlaget og afvent godkendelse</option></select><button type="button" class="presetBtn" data-apply-preset="clarification">Indsæt</button></div><textarea id="clarification" placeholder="Beskriv hvornår AI skal spørge…"></textarea></div>
 </section>
@@ -62,21 +84,60 @@ footer{text-align:center;color:var(--muted);padding:0 15px 25px;font-size:.85rem
 <input type="file" id="fileInput" accept=".txt,text/plain" class="hidden" aria-label="Vælg en tidligere gemt promptfil">
 </div>
 <div class="status" id="status" role="status" aria-live="polite"></div><p class="note">Værktøjet sammensætter dine oplysninger til en prompt. Du kan kopiere den, downloade den som en TXT-fil eller senere indlæse en tidligere gemt prompt. Værktøjet sender ikke data til en AI-tjeneste.</p></section>
-</main><footer>Prompt Builder · AI i praksis · Version 1.0</footer>
+</main><footer>Prompt Builder · AI i praksis · Version 1.1</footer>
 <script>
-const fields=[["role","Rolle"],["task","Opgave"],["context","Kontekst"],["purpose","Formål"],["constraints","Rammer"],["method","Metode"],["output","Output"],["quality","Kvalitetssikring"],["clarification","Afklaring"]];
+const fields=[["role","Rolle"],["task","Opgave"],["context","Kontekst"],["purpose","Formål"],["constraints","Rammer"],["method","Arbejdsproces"],["output","Output"],["quality","Kvalitetssikring"],["clarification","Afklaring"]];
 const advanced=["role","purpose","constraints","method","quality","clarification"];
 function level(){return document.querySelector('input[name=level]:checked').value}
-function updateMode(){document.querySelectorAll("[data-field]").forEach(e=>e.classList.toggle("hidden",level()==="simple"&&advanced.includes(e.dataset.field)))}
+function updateMode(){
+ const current=level();
+ document.querySelectorAll("[data-field]").forEach(e=>e.classList.toggle("hidden",current==="simple"&&advanced.includes(e.dataset.field)));
+ document.getElementById("professionalRoles").classList.toggle("hidden",current!=="professional");
+ document.querySelector("[data-role-presets]").classList.toggle("hidden",current==="professional");
+ document.getElementById("professionalMethods").classList.toggle("hidden",current!=="professional");
+}
 document.querySelectorAll('input[name=level]').forEach(e=>e.addEventListener("change",updateMode));
 document.getElementById("generate").onclick=()=>{
- const ids=level()==="simple"?["task","context","output"]:fields.map(x=>x[0]);
+ const currentLevel=level();
+ const ids=currentLevel==="simple"?["task","context","output"]:fields.map(x=>x[0]);
  const entries=fields.filter(x=>ids.includes(x[0])).map(x=>[x[1],document.getElementById(x[0]).value.trim()]).filter(x=>x[1]);
  const status=document.getElementById("status");
  if(!entries.some(x=>x[0]==="Opgave")){status.textContent="Udfyld som minimum feltet Opgave.";document.getElementById("task").focus();return}
- let p="Jeg vil gerne have hjælp til følgende opgave.\n"+entries.map(x=>"\n"+x[0]+":\n"+x[1]).join("\n");
- p+="\n\nHvis der mangler afgørende oplysninger, så gør opmærksom på det og stil kun de spørgsmål, der er nødvendige. Gør relevante antagelser tydelige.";
- document.getElementById("finalPrompt").value=p;status.textContent="Prompten er genereret. Læs den igennem og tilpas den, før du kopierer den.";
+
+ // Integrate professional selections directly into the relevant prompt elements.
+ if(currentLevel==="professional"){
+  const roles=[...document.querySelectorAll('input[name="proRole"]:checked')].map(e=>e.value);
+  const methods=[...document.querySelectorAll('input[name="proMethod"]:checked')].map(e=>e.value);
+  const roleEntry=entries.find(x=>x[0]==="Rolle");
+  const processEntry=entries.find(x=>x[0]==="Arbejdsproces");
+
+  if(roles.length){
+   const roleInstruction="Arbejd i følgende AI-roller: "+roles.map(x=>x.split(":")[0]).join(", ")+".\n"+roles.map(x=>"• "+x).join("\n");
+   if(roleEntry) roleEntry[1]=roleInstruction+(roleEntry[1]?"\n\nSupplerende instruktion: "+roleEntry[1]:"");
+   else entries.unshift(["Rolle",roleInstruction]);
+  }
+
+  if(methods.length){
+   const methodInstruction="Anvend følgende analysemetoder som en integreret del af arbejdsprocessen:\n"+methods.map(x=>"• "+x).join("\n");
+   if(processEntry) processEntry[1]+=(processEntry[1]?"\n\n":"")+methodInstruction;
+   else entries.push(["Arbejdsproces",methodInstruction]);
+  }
+ }
+
+ // Keep the nine prompt elements in their defined order.
+ const order=["Rolle","Opgave","Kontekst","Formål","Rammer","Arbejdsproces","Output","Kvalitetssikring","Afklaring"];
+ entries.sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0]));
+
+ let prompt="Jeg vil gerne have hjælp til følgende opgave.\n\n";
+ prompt+=entries.map(x=>x[0]+":\n"+x[1]).join("\n\n");
+ if(!entries.some(x=>x[0]==="Afklaring")){
+  prompt+="\n\nHvis der mangler afgørende oplysninger, så gør opmærksom på det og stil kun de spørgsmål, der er nødvendige. Gør relevante antagelser tydelige.";
+ }
+
+ document.getElementById("finalPrompt").value=prompt;
+ status.textContent=currentLevel==="professional"
+  ?"Prompten er genereret. Valgte AI-roller er indarbejdet under Rolle, og analysemetoder under Arbejdsproces."
+  :"Prompten er genereret. Læs den igennem og tilpas den, før du kopierer den.";
 };
 document.getElementById("copy").onclick=async()=>{const t=document.getElementById("finalPrompt").value,s=document.getElementById("status");if(!t.trim()){s.textContent="Generér først en prompt.";return}try{await navigator.clipboard.writeText(t);s.textContent="Prompten er kopieret."}catch(e){document.getElementById("finalPrompt").select();s.textContent="Markér teksten og kopiér den manuelt."}};
 
@@ -102,7 +163,7 @@ document.getElementById("fileInput").addEventListener("change",async(event)=>{
  if(!file)return;
  try{
   const text=await file.text();
-  const labels={"Rolle":"role","Opgave":"task","Kontekst":"context","Formål":"purpose","Rammer":"constraints","Metode":"method","Output":"output","Kvalitetssikring":"quality","Afklaring":"clarification"};
+  const labels={"Rolle":"role","Opgave":"task","Kontekst":"context","Formål":"purpose","Rammer":"constraints","Metode":"method","Arbejdsproces":"method","Output":"output","Kvalitetssikring":"quality","Afklaring":"clarification"};
   const escaped=Object.keys(labels).map(x=>x.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&"));
   const headingPattern=new RegExp("^(?:"+escaped.join("|")+"):\\s*$","gm");
   const matches=[...text.matchAll(headingPattern)];
@@ -136,6 +197,7 @@ document.getElementById("reset").onclick=()=>{
   return;
  }
  fields.forEach(x=>document.getElementById(x[0]).value="");
+ document.querySelectorAll('input[name="proRole"],input[name="proMethod"]').forEach(e=>e.checked=false);
  document.getElementById("finalPrompt").value="";
  document.querySelector('input[value=simple]').checked=true;
  document.querySelectorAll(".preset select").forEach(s=>s.selectedIndex=0);
@@ -149,9 +211,17 @@ document.querySelectorAll("[data-apply-preset]").forEach(button=>{
   const select=document.querySelector('[data-preset-for="'+id+'"]');
   const field=document.getElementById(id);
   if(!select.value){document.getElementById("status").textContent="Vælg først et standardforslag.";return}
-  if(field.value.trim()&&!confirm("Feltet indeholder allerede tekst. Vil du erstatte den med standardforslaget?"))return;
-  field.value=select.value;
-  document.getElementById("status").textContent="Standardforslaget er indsat. Du kan frit redigere teksten.";
+  const selectedText=select.value.trim();
+  const existingText=field.value.trim();
+  if(existingText.split("\\n").map(x=>x.trim()).includes(selectedText)){
+   document.getElementById("status").textContent="Forslaget er allerede indsat.";
+   return;
+  }
+  field.value=existingText ? existingText+"\\n"+selectedText : selectedText;
+  select.selectedIndex=0;
+  document.getElementById("status").textContent=existingText
+   ?"Forslaget er tilføjet. Du kan fortsætte med at vælge flere eller redigere teksten."
+   :"Standardforslaget er indsat. Du kan frit redigere teksten.";
   field.focus();
  });
 });
