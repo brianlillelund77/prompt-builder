@@ -70,7 +70,13 @@ footer{text-align:center;color:var(--muted);padding:0 15px 25px;font-size:.85rem
 <label><input type="checkbox" name="proMethod" value="Multi-Perspective Analysis: Undersøg problemstillingen fra flere relevante faglige perspektiver, og analysér afhængigheder, konflikter og trade-offs."> Multi-Perspective Analysis</label></div>
 <textarea id="method" placeholder="Beskriv eventuelt en ekstra eller brugerdefineret arbejdsproces…"></textarea></div>
 <div class="field"><label for="output">7. Output</label><p class="hint">Hvordan skal svaret struktureres og præsenteres?</p><div class="example">Eksempel: En tabel med aktiviteter, ansvar, milepæle og risici.</div><div class="preset"><select aria-label="Standardforslag til output" data-preset-for="output"><option value="">Vælg et outputformat…</option><option value="Præsenter svaret som en sammenhængende tekst med en tydelig struktur og relevante overskrifter.">Løbende tekst (sammenhængende forklaring eller beskrivelse)</option><option value="Præsenter de vigtigste pointer i en kort og overskuelig punktliste.">Punktliste (kort og overskuelig præsentation af hovedpunkter)</option><option value="Præsenter informationen i en overskuelig tabel med relevante kolonner.">Tabel (struktureret oversigt eller sammenligning)</option><option value="Udarbejd en trinvis vejledning, hvor handlingerne præsenteres i den rækkefølge, de skal udføres.">Trinvis vejledning (praktisk vejledning trin for trin)</option><option value="Udarbejd en projektplan med aktiviteter, ansvar, tidsplan og milepæle.">Projektplan (aktiviteter, ansvar, tidsplan og milepæle)</option><option value="Udarbejd en rapport med baggrund, analyse, væsentlige fund, konklusioner og anbefalinger.">Rapport (detaljeret analyse med konklusioner og anbefalinger)</option><option value="Udarbejd en handlingsplan med konkrete handlinger, prioriteringer, ansvar og næste skridt.">Handlingsplan (konkrete handlinger, prioriteringer og næste skridt)</option><option value="Strukturér indholdet som en præsentation med tydelige afsnit eller forslag til slides og hovedbudskaber.">Præsentation (indhold opdelt i overskuelige afsnit eller slides)</option></select><button type="button" class="presetBtn" data-apply-preset="output">Indsæt</button></div><textarea id="output" placeholder="Beskriv format og detaljeringsniveau…"></textarea></div>
-<div class="field" data-field="quality"><label for="quality">8. Kvalitetssikring</label><p class="hint">Hvad skal AI kontrollere eller gøre tydeligt?</p><div class="preset"><select aria-label="Standardforslag til kvalitetssikring" data-preset-for="quality"><option value="">Vælg et standardforslag…</option><option value="Skeln tydeligt mellem oplysninger, der er dokumenteret i det tilgængelige materiale, dine egne udledninger, antagelser og vurderinger. Gør usikkerhed, manglende eller modstridende information tydelig. Henvis til de kilder eller dele af materialet, der understøtter væsentlige konklusioner, når det er muligt. Opfind ikke fakta, citater eller kilder. Afslut med at pege på de vigtigste forhold, jeg selv bør kontrollere.">Dokumentation, antagelser, kilder og usikkerhed</option><option value="Kontrollér, om svaret faktisk besvarer opgaven, om der er logiske huller eller modstrid, og om væsentlige perspektiver mangler. Peg på forhold, jeg selv bør verificere.">Kritisk gennemgang af resultatet</option></select><button type="button" class="presetBtn" data-apply-preset="quality">Indsæt</button></div><textarea id="quality" placeholder="Angiv, hvad der skal kontrolleres…"></textarea></div>
+<div class="field" data-field="quality"><label for="quality">8. Kvalitetssikring</label><p class="hint">Hvad skal AI kontrollere eller gøre tydeligt?</p><div class="preset"><select aria-label="Standardforslag til kvalitetssikring" data-preset-for="quality"><option value="">Vælg et standardforslag…</option><option value="Skeln tydeligt mellem oplysninger, der er dokumenteret i det tilgængelige materiale, dine egne udledninger, antagelser og vurderinger. Gør usikkerhed, manglende eller modstridende information tydelig. Henvis til de kilder eller dele af materialet, der understøtter væsentlige konklusioner, når det er muligt. Opfind ikke fakta, citater eller kilder. Afslut med at pege på de vigtigste forhold, jeg selv bør kontrollere.">Dokumentation, antagelser, kilder og usikkerhed</option><option value="Kontrollér, om svaret faktisk besvarer opgaven, om der er logiske huller eller modstrid, og om væsentlige perspektiver mangler. Peg på forhold, jeg selv bør verificere.">Kritisk gennemgang af resultatet</option></select><button type="button" class="presetBtn" data-apply-preset="quality">Indsæt</button></div><div class="professional-options" style="margin-top:12px">
+<label style="display:block;font-weight:400;margin:0">
+<input type="checkbox" id="criticalQuality">
+<strong>Kritisk kvalitetssikring</strong> – aktivér for at få AI til at vurdere reelle mangler frem for at foreslå ændringer uden tydelig merværdi.
+</label>
+</div>
+<textarea id="quality" placeholder="Angiv, hvad der skal kontrolleres…"></textarea></div>
 <div class="field" data-field="clarification"><label for="clarification">9. Afklaring</label><p class="hint">Hvordan skal AI håndtere manglende eller uklare oplysninger?</p><div class="example">Eksempel: Stil højst to afgørende spørgsmål, før du går videre.</div><div class="preset"><select aria-label="Standardforslag til afklaring" data-preset-for="clarification"><option value="">Vælg et standardforslag…</option><option value="Vurdér først, om informationsgrundlaget er tilstrækkeligt til at løse opgaven. Skeln mellem afgørende mangler og oplysninger, der ikke er nødvendige. Stil kun spørgsmål, hvis manglende oplysninger kan påvirke resultatet væsentligt, og stil højst to afgørende spørgsmål ad gangen. Hvis du kan fortsætte forsvarligt, så gør dine antagelser og usikkerheder tydelige.">Vurdér grundlaget og afklar kun det nødvendige</option><option value="Start med kort at opsummere, hvilke oplysninger du har til rådighed, hvilke væsentlige oplysninger der mangler, og hvilke antagelser du eventuelt må gøre. Forklar, hvordan manglerne kan påvirke resultatet. Stil højst to afgørende afklarende spørgsmål ad gangen. Afvent min gennemgang og godkendelse af dit informationsgrundlag, før du går videre med selve opgaven.">Opsummér informationsgrundlaget og afvent godkendelse</option></select><button type="button" class="presetBtn" data-apply-preset="clarification">Indsæt</button></div><textarea id="clarification" placeholder="Beskriv hvornår AI skal spørge…"></textarea></div>
 </section>
 <section class="panel"><h2>3. Generér og tilpas din prompt</h2><p class="intro">Redigér gerne teksten, før du kopierer den til din AI-assistent.</p>
@@ -84,7 +90,7 @@ footer{text-align:center;color:var(--muted);padding:0 15px 25px;font-size:.85rem
 <input type="file" id="fileInput" accept=".txt,text/plain" class="hidden" aria-label="Vælg en tidligere gemt promptfil">
 </div>
 <div class="status" id="status" role="status" aria-live="polite"></div><p class="note">Værktøjet sammensætter dine oplysninger til en prompt. Du kan kopiere den, downloade den som en TXT-fil eller senere indlæse en tidligere gemt prompt. Værktøjet sender ikke data til en AI-tjeneste.</p></section>
-</main><footer>Prompt Builder · AI i praksis · Version 1.1</footer>
+</main><footer>Prompt Builder · AI i praksis · Version 1.2</footer>
 <script>
 const fields=[["role","Rolle"],["task","Opgave"],["context","Kontekst"],["purpose","Formål"],["constraints","Rammer"],["method","Arbejdsproces"],["output","Output"],["quality","Kvalitetssikring"],["clarification","Afklaring"]];
 const advanced=["role","purpose","constraints","method","quality","clarification"];
@@ -102,6 +108,19 @@ document.getElementById("generate").onclick=()=>{
  const ids=currentLevel==="simple"?["task","context","output"]:fields.map(x=>x[0]);
  const entries=fields.filter(x=>ids.includes(x[0])).map(x=>[x[1],document.getElementById(x[0]).value.trim()]).filter(x=>x[1]);
  const status=document.getElementById("status");
+
+ // Optional critical quality assurance: evaluate the material as a whole
+ // and require a concrete reason and real added value before suggesting changes.
+ if(currentLevel!=="simple" && document.getElementById("criticalQuality").checked){
+  const criticalInstruction="Anvend principperne for kritisk kvalitetssikring:\n"+
+   "• Helhedsvurdering: Vurdér materialet som en samlet helhed. Medtag både direkte og indirekte dokumentation, og se oplysninger i sammenhæng på tværs af materialet.\n"+
+   "• Dokumenteret merværdi: Skeln mellem faktiske mangler og mulige forbedringer. Anbefal kun ændringer, når du kan identificere et konkret problem, forklare hvorfor den eksisterende løsning er utilstrækkelig og beskrive den reelle værdi, ændringen tilfører.\n"+
+   "• Selvkritik: Udfordr dine egne kritikpunkter og forbedringsforslag. Undersøg, om forholdet allerede er dækket andetsteds, om en ændring vil skabe gentagelser, og om den faktisk vil styrke resultatet.\n"+
+   "• Accept af det tilstrækkelige: Konkludér gerne, at den eksisterende løsning fungerer godt nok. Undlad forslag, der alene gør materialet mere eksplicit, længere eller mere detaljeret uden dokumenteret merværdi.";
+  const qualityEntry=entries.find(x=>x[0]==="Kvalitetssikring");
+  if(qualityEntry) qualityEntry[1]+=(qualityEntry[1]?"\n\n":"")+criticalInstruction;
+  else entries.push(["Kvalitetssikring",criticalInstruction]);
+ }
  if(!entries.some(x=>x[0]==="Opgave")){status.textContent="Udfyld som minimum feltet Opgave.";document.getElementById("task").focus();return}
 
  // Integrate professional selections directly into the relevant prompt elements.
@@ -198,6 +217,7 @@ document.getElementById("reset").onclick=()=>{
  }
  fields.forEach(x=>document.getElementById(x[0]).value="");
  document.querySelectorAll('input[name="proRole"],input[name="proMethod"]').forEach(e=>e.checked=false);
+ document.getElementById("criticalQuality").checked=false;
  document.getElementById("finalPrompt").value="";
  document.querySelector('input[value=simple]').checked=true;
  document.querySelectorAll(".preset select").forEach(s=>s.selectedIndex=0);
