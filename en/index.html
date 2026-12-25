@@ -16,9 +16,6 @@ textarea:focus{outline:3px solid #cd684433;border-color:var(--o)}#finalPrompt{mi
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}button{padding:11px 16px;border:0;border-radius:8px;font:inherit;font-weight:650;cursor:pointer}
 .primary{background:var(--g);color:white}.secondary{background:#edf2ee;color:var(--g)}.clear{background:white;color:#713d32;border:1px solid #e6d5d0}
 .status{color:var(--g);min-height:1.5em;margin-top:8px}.hidden{display:none!important}
-.professional-options{background:#f4f6f3;border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0}
-.professional-options label{display:block;font-weight:400;margin:7px 0}
-.professional-options input{margin-right:7px}
 footer{text-align:center;color:var(--muted);padding:0 15px 25px;font-size:.85rem}
 @media(max-width:600px){.panel{padding:16px}.actions button{width:100%}}
 
@@ -32,46 +29,37 @@ footer{text-align:center;color:var(--muted);padding:0 15px 25px;font-size:.85rem
 .about-tool{margin-top:2rem;padding:1.1rem 1.25rem;border-top:1px solid #d9e0db;color:#34443c;line-height:1.6;font-size:.95rem}
 .about-tool h2{color:#102E25;margin:0 0 .45rem;font-size:1.1rem}
 .about-tool a{color:#102E25;text-decoration:underline}
-.tool-nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 18px}.tool-nav a{display:inline-block;padding:7px 12px;border:1px solid #ffffff66;border-radius:7px;color:#fff;text-decoration:none;font-size:.92rem}.tool-nav a:hover{background:#ffffff18}.tool-nav a.active{background:#fff;color:var(--g);font-weight:700}
-.role-explainer{color:#66736e;font-size:.92em;font-weight:400;}\n</style></head><body>
-<header><div class="wrap"><div>AI IN PRACTICE · DIGITAL TOOL <span style="float:right"><a href="/prompt-builder/" style="color:#fff">Dansk</a></span></div>
-<nav class="tool-nav" aria-label="Digital tools"><a class="active" href="/prompt-builder/en/" aria-current="page">Prompt Builder</a><a href="/prompt-builder/en/checklist/">Prompt Quality Checklist</a><a href="/prompt-builder/en/iterative/">Iterative Prompting</a></nav>
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.tool-nav{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.tool-nav a,.tool-nav .current{display:inline-block;padding:8px 18px;border:1px solid rgba(255,255,255,.45);border-radius:12px;color:#fff;text-decoration:none;font-size:1rem;line-height:1.5}
+.tool-nav a:hover{background:rgba(255,255,255,.12)}
+.tool-nav .current{background:#fff;border-color:#fff;color:var(--g);font-weight:700}
+</style></head><body>
+<header><div class="wrap">
+<div class="topbar"><div>AI IN PRACTICE · DIGITAL TOOL</div><a href="../" style="color:#fff;text-decoration:underline">Dansk</a></div>
+<nav class="tool-nav" aria-label="Digital tools">
+<a class="current" aria-current="page">Prompt Builder</a>
+<a href="https://brianlillelund77.github.io/prompt-builder/checklist/en/">Prompt Quality Checklist</a>
+<a href="https://brianlillelund77.github.io/prompt-builder/iterative/en/">Iterative Prompting</a>
+</nav>
 <h1>Prompt Builder</h1>
-<p class="book-intro">A practical tool accompanying the book <strong>AI in Practice – From User to Competent AI User</strong>. Use the nine prompt elements to build, improve, and reuse prompts.</p>
-<p>Build a clear prompt by describing the task, context, and desired result.</p></div></header>
+<p class="book-intro">A practical tool from the book <strong>AI in Practice – From User to Competent AI User</strong>. Use the nine prompt elements to build, improve and reuse prompts.</p>
+<p>Build a clear prompt by describing the task, the context and the result you want.</p></div></header>
 <main class="wrap">
-<section class="panel"><h2>1. Choose a working mode</h2><p class="intro">Start simple, or use all nine elements when the task requires greater precision.</p>
-<div class="mode"><label><input type="radio" name="level" value="simple" checked> <b>Simple</b><br><small>Task, context, and output</small></label>
-<label><input type="radio" name="level" value="advanced"> <b>Advanced</b><br><small>All nine prompt elements</small></label>
-<label><input type="radio" name="level" value="professional"> <b>Professional</b><br><small>For complex tasks requiring critical thinking, systematic analysis, and professional methods</small></label></div></section>
-<section class="panel"><h2>2. Describe your task</h2><p class="intro">You do not need to fill in every field. Enter what you know and leave the rest blank. In some fields, you can choose a suggested option and adapt it.</p>
-<div class="field" data-field="role"><label for="role">1. Role</label><p class="hint">What perspective or working role should the AI adopt?</p><div class="example">Example: Act as an experienced project planner who helps create a clear overview.</div><div class="preset" data-role-presets><select aria-label="Suggested role" data-preset-for="role"><option value="">Choose a suggestion…</option><option value="Act as an analytical and constructive thinking partner. Adapt your perspective and level of detail to the task, and be clear about limitations.">Analytical and constructive thinking partner</option><option value="Act as a critical thinking partner. Examine my assumptions, identify weaknesses, and suggest relevant alternatives rather than simply agreeing with me.">Critical thinking partner</option></select><button type="button" class="presetBtn" data-apply-preset="role">Insert</button></div>
-<div class="professional-options hidden" id="professionalRoles"><p class="hint"><strong>AI roles</strong> – select one or more roles that together describe the function the AI should perform. You can also add your own role description below.</p>
-<label><input type="checkbox" name="proRole" value="Assistant: Help complete the task efficiently and tailor the response to its purpose."> Assistant <span class="role-explainer">(helps complete the task efficiently)</span></label>
-<label><input type="checkbox" name="proRole" value="Thinking partner: Bring in new perspectives, examine my assumptions, and constructively challenge my judgements."> Thinking partner <span class="role-explainer">(adds perspectives and challenges your assumptions)</span></label>
-<label><input type="checkbox" name="proRole" value="Critic: Identify weaknesses, errors, omissions, and counterarguments. Do not simply confirm my views."> Critic <span class="role-explainer">(finds weaknesses, errors, and omissions)</span></label>
-<label><input type="checkbox" name="proRole" value="Quality assurer: Check quality, consistency, completeness, and traceability. Make uncertainties explicit."> Quality assurer <span class="role-explainer">(checks quality, consistency, and completeness)</span></label></div>
-<textarea id="role" placeholder="Describe an additional or custom role, if relevant…"></textarea></div>
-<div class="field"><label for="task">2. Task</label><p class="hint">What specifically do you want the AI to help you with?</p><div class="example">Example: Develop a draft project plan for a new product.</div><div class="preset"><select aria-label="Task examples" data-preset-for="task"><option value="">Choose a task example…</option><option value="Analyse the main reasons why a project is delayed.">Analysis: Investigate the causes of a problem</option><option value="Develop a project plan for a new product.">Planning: Develop a project plan</option><option value="Identify possible solutions to a technical problem and assess their advantages and disadvantages.">Problem-solving: Find and assess solutions</option><option value="Compare three possible solutions and assess their advantages, disadvantages, and consequences.">Decision support: Compare options</option><option value="Prepare a professional brief that communicates the key messages to a specific audience.">Communication: Prepare a brief</option><option value="Explain a complex subject so that I can develop a basic understanding of it.">Learning: Explain a subject</option></select><button type="button" class="presetBtn" data-apply-preset="task">Insert</button></div><textarea id="task" placeholder="Describe the task as specifically as possible…"></textarea></div>
-<div class="field"><label for="context">3. Context</label><p class="hint">What information, background, and sources does the AI need to know?</p><div class="example">Example: The project runs for six months and involves a cross-functional team of eight people.</div><p class="note"><strong>Remember documents:</strong> If the AI needs reports, PDF files, spreadsheets, or other documents, you will normally need to attach or upload them yourself in the AI service you are using. Prompt Builder does not transfer files. Specify which documents the AI should review, and make sure they are attached and accessible to the AI.</p><div class="preset"><select aria-label="Suggested context" data-preset-for="context"><option value="">Choose a suggestion…</option><option value="I will attach the relevant documents and sources in the AI service. First review the material and provide a brief consolidated overview of the main points, key information, any conflicting statements, and missing information. Distinguish between what is stated directly in the material and what you infer. Wait for me to review and approve the overview before proceeding with the analysis itself.">Review documents and wait for my approval</option></select><button type="button" class="presetBtn" data-apply-preset="context">Insert</button></div><textarea id="context" placeholder="Describe the background, relevant information, and documents you will make available to the AI…"></textarea></div>
-<div class="field" data-field="purpose"><label for="purpose">4. Purpose</label><p class="hint">What will the result be used for?</p><div class="preset"><select aria-label="Purpose examples" data-preset-for="purpose"><option value="">Choose a purpose…</option><option value="Build a better understanding of the topic and its key relationships.">Understanding: Gain insight into a topic</option><option value="Examine the issue and identify the most important factors.">Analysis: Gain a clearer overview</option><option value="Give me a basis for making a well-informed decision.">Decision support: Make an informed decision</option><option value="Help me identify and assess possible solutions.">Problem-solving: Assess possible solutions</option><option value="Create an overview of activities, resources, responsibilities, and schedule.">Planning: Create an overview and direction</option><option value="Identify opportunities to improve the current situation.">Quality improvement: Identify opportunities for improvement</option><option value="Make the result suitable for communication to the chosen audience.">Communication: Communicate the result</option><option value="Help me develop my knowledge and skills in this area.">Learning: Develop knowledge and skills</option></select><button type="button" class="presetBtn" data-apply-preset="purpose">Insert</button></div><textarea id="purpose" placeholder="Describe the purpose…"></textarea></div>
-<div class="field" data-field="constraints"><label for="constraints">5. Constraints</label><p class="hint">What requirements, limitations, or priorities apply?</p><div class="preset"><select aria-label="Constraint examples" data-preset-for="constraints"><option value="">Choose a suggested constraint…</option><option value="Stay within the defined timeframe and highlight activities that may affect the schedule.">Time: Stay within the defined timeframe</option><option value="Take the available budget into account and highlight significant costs.">Budget: Work within the budget</option><option value="Work from the available resources and competencies.">Resources: Use available resources</option><option value="Keep the solution within the described scope and highlight suggestions that require scope expansion.">Scope: Stay within the agreed scope</option><option value="Prioritise the most important activities and avoid unnecessary complexity.">Prioritisation: Focus on what matters most</option><option value="Comply with relevant requirements, standards, and internal guidelines.">Requirements: Comply with relevant requirements and standards</option><option value="Make the result concise, clear, and easy to apply in practice.">Format: Make the result easy to use</option><option value="Use the attached material as your basis and make any assumptions explicit.">Documentation: Use the attached material</option></select><button type="button" class="presetBtn" data-apply-preset="constraints">Insert</button></div><textarea id="constraints" placeholder="Specify requirements and constraints…"></textarea></div>
-<div class="field" data-field="method"><label for="method">6. Process</label><p class="hint">How should the AI approach the task overall? Choose a process that fits the task.</p><div class="preset"><select aria-label="Suggested process" data-preset-for="method"><option value="">Choose a suggestion…</option><option value="Work through the task using a structured process. First create an overall overview, then divide the task into relevant parts and work through them systematically before bringing them together into a result. Briefly explain the key steps and decisions along the way.">Structured approach (systematic step-by-step review)</option><option value="Examine the issue from several relevant perspectives. Identify possible solutions or approaches and compare them, making their advantages, disadvantages, and consequences clear. Conclude with a reasoned assessment of the options.">Analysis and comparison (examine and compare several options)</option><option value="Examine the problem systematically. Define the problem, identify possible causes, investigate the most likely root causes, and then assess relevant solutions. Explain the relationship between the problem, its causes, and the proposed solution.">Step-by-step problem-solving (identify the cause and work towards a solution)</option><option value="Explore the topic openly and creatively. Generate a range of different ideas and alternative perspectives, including solutions that challenge conventional assumptions. Then assess the relevance and potential of the ideas.">Creative exploration (develop new ideas and alternative perspectives)</option></select><button type="button" class="presetBtn" data-apply-preset="method">Insert</button></div>
-<div class="professional-options hidden" id="professionalMethods"><p class="hint"><strong>Analysis methods</strong> – optionally select professional analysis methods for the AI to use as part of the process. You can combine several methods.</p>
-<label><input type="checkbox" name="proMethod" value="Devil's Advocate: Actively argue against the proposed solution and identify the strongest counterarguments."> Devil's Advocate</label>
-<label><input type="checkbox" name="proMethod" value="Critical Review: Review the material critically for weaknesses, omissions, inconsistencies, and unsupported conclusions."> Critical Review</label>
-<label><input type="checkbox" name="proMethod" value="Root Cause Analysis: Investigate the underlying causes of the problem rather than merely describing its symptoms."> Root Cause Analysis</label>
-<label><input type="checkbox" name="proMethod" value="SWOT: Examine the strengths, weaknesses, opportunities, and threats associated with the current solution or situation."> SWOT</label>
-<label><input type="checkbox" name="proMethod" value="Socratic Questioning: Use focused, critical questions to examine my assumptions and strengthen my reasoning."> Socratic Questioning</label>
-<label><input type="checkbox" name="proMethod" value="Risk Assessment: Identify, assess, and prioritise relevant risks, including likelihood, impact, and uncertainty."> Risk Assessment</label>
-<label><input type="checkbox" name="proMethod" value="Decision Analysis: Compare alternatives using clear criteria, weightings, constraints, and consequences."> Decision Analysis</label>
-<label><input type="checkbox" name="proMethod" value="FMEA: Analyse potential failure modes, their causes and effects, and prioritise the need for action."> FMEA</label>
-<label><input type="checkbox" name="proMethod" value="Requirements Review: Review requirements for ambiguity, conflicts, omissions, verifiability, and traceability."> Requirements Review</label>
-<label><input type="checkbox" name="proMethod" value="Multi-Perspective Analysis: Examine the issue from several relevant professional perspectives and analyse dependencies, conflicts, and trade-offs."> Multi-Perspective Analysis</label></div>
-<textarea id="method" placeholder="Describe an additional or custom process, if relevant…"></textarea></div>
-<div class="field"><label for="output">7. Output</label><p class="hint">How should the response be structured and presented?</p><div class="example">Eksempel: En tabel med aktiviteter, ansvar, milepæle og risici.</div><div class="preset"><select aria-label="Suggested output format" data-preset-for="output"><option value="">Choose an output format…</option><option value="Present the answer as coherent prose with a clear structure and relevant headings.">Prose (coherent explanation or description)</option><option value="Present the key points in a concise, easy-to-scan bullet list.">Bullet list (concise presentation of key points)</option><option value="Present the information in a clear table with relevant columns.">Table (structured overview or comparison)</option><option value="Create a step-by-step guide that presents actions in the order they should be carried out.">Step-by-step guide (practical instructions)</option><option value="Create a project plan with activities, responsibilities, schedule, and milestones.">Project plan (activities, responsibilities, schedule, and milestones)</option><option value="Create a report covering background, analysis, key findings, conclusions, and recommendations.">Report (detailed analysis with conclusions and recommendations)</option><option value="Create an action plan with specific actions, priorities, responsibilities, and next steps.">Action plan (specific actions, priorities, and next steps)</option><option value="Structure the content as a presentation with clear sections or suggested slides and key messages.">Presentation (content organised into clear sections or slides)</option></select><button type="button" class="presetBtn" data-apply-preset="output">Insert</button></div><textarea id="output" placeholder="Describe the format and level of detail…"></textarea></div>
-<div class="field" data-field="quality"><label for="quality">8. Quality assurance</label><p class="hint">What should the AI check or make explicit?</p><div class="preset"><select aria-label="Suggested quality assurance instruction" data-preset-for="quality"><option value="">Choose a suggestion…</option><option value="Clearly distinguish between information documented in the available material, your own inferences, assumptions, and assessments. Make uncertainty, missing information, and conflicting information explicit. Where possible, refer to the sources or parts of the material that support significant conclusions. Do not invent facts, quotations, or sources. End by identifying the most important points I should verify myself.">Evidence, assumptions, sources, and uncertainty</option><option value="Check whether the response actually answers the task, whether there are logical gaps or contradictions, and whether important perspectives are missing. Point out anything I should verify myself.">Critical review of the result</option></select><button type="button" class="presetBtn" data-apply-preset="quality">Insert</button></div><textarea id="quality" placeholder="Specify what should be checked…"></textarea></div>
-<div class="field" data-field="clarification"><label for="clarification">9. Clarification</label><p class="hint">How should the AI handle missing or unclear information?</p><div class="example">Example: Ask no more than two essential questions before proceeding.</div><div class="preset"><select aria-label="Suggested clarification instruction" data-preset-for="clarification"><option value="">Choose a suggestion…</option><option value="First assess whether the available information is sufficient to complete the task. Distinguish between critical gaps and information that is not necessary. Ask questions only if missing information could significantly affect the result, and ask no more than two essential questions at a time. If you can proceed responsibly, make your assumptions and uncertainties explicit.">Assess the information and clarify only what is necessary</option><option value="Start by briefly summarising the information available to you, any important information that is missing, and any assumptions you may need to make. Explain how the gaps could affect the result. Ask no more than two essential clarifying questions at a time. Wait for me to review and approve your information basis before proceeding with the task itself.">Summarise the information basis and wait for approval</option></select><button type="button" class="presetBtn" data-apply-preset="clarification">Insert</button></div><textarea id="clarification" placeholder="Describe when the AI should ask questions…"></textarea></div>
+<section class="panel"><h2>1. Choose a working mode</h2><p class="intro">Start simple, or use all nine elements when the task requires more precision.</p>
+<div class="mode"><label><input type="radio" name="level" value="simple" checked> <b>Simple</b><br><small>Task, context and output</small></label>
+<label><input type="radio" name="level" value="advanced"> <b>Advanced</b><br><small>All nine prompt elements</small></label></div></section>
+<section class="panel"><h2>2. Describe your task</h2><p class="intro">You do not need to fill in every field. Enter what you know and leave the rest blank. Some fields also include suggested text that you can select and adapt.</p>
+<div class="field" data-field="role"><label for="role">1. Role</label><p class="hint">What perspective or approach should the AI use?</p><div class="example">Example: Act as an experienced project planner who helps create a clear overview.</div><div class="preset"><select aria-label="Suggested role" data-preset-for="role"><option value="">Choose a suggestion…</option><option value="Act as an analytical and constructive thinking partner. Adapt your perspective and level of detail to the task, and be clear about limitations.">Analytical and constructive thinking partner</option><option value="Act as a critical thinking partner. Examine my assumptions, point out weaknesses, and suggest relevant alternatives rather than simply agreeing with me.">Critical thinking partner</option></select><button type="button" class="presetBtn" data-apply-preset="role">Insert</button></div><textarea id="role" placeholder="Describe the role or approach you want…"></textarea></div>
+<div class="field"><label for="task">2. Task</label><p class="hint">What exactly do you want the AI to help you with?</p><div class="example">Example: Develop a proposed project plan for the development of a new product.</div><textarea id="task" placeholder="Describe the task as specifically as possible…"></textarea></div>
+<div class="field"><label for="context">3. Context</label><p class="hint">What information, background and sources does the AI need?</p><div class="example">Example: The project runs for six months and involves a cross-functional team of eight people.</div><p class="note"><strong>Remember documents:</strong> If the AI needs to use reports, PDFs, spreadsheets or other documents, you normally need to attach or upload them yourself in the AI service you are using. Prompt Builder does not transfer files. You can specify which documents the AI should review, and make sure they are attached and accessible to the AI.</p><div class="preset"><select aria-label="Suggested context" data-preset-for="context"><option value="">Choose a suggestion…</option><option value="I will attach the relevant documents and sources in the AI service. First review the material and prepare a concise overview of the main points, important information, any conflicting statements and missing information. Distinguish between what is stated directly in the material and what you infer. Wait for me to review and approve the overview before proceeding with the analysis itself.">Review documents and wait for my approval</option></select><button type="button" class="presetBtn" data-apply-preset="context">Insert</button></div><textarea id="context" placeholder="Describe the background, relevant information and documents you will make available to the AI…"></textarea></div>
+<div class="field" data-field="purpose"><label for="purpose">4. Purpose</label><p class="hint">What will the result be used for?</p><textarea id="purpose" placeholder="Describe the purpose…"></textarea></div>
+<div class="field" data-field="constraints"><label for="constraints">5. Constraints</label><p class="hint">What requirements, limitations or priorities apply?</p><textarea id="constraints" placeholder="Specify requirements and constraints…"></textarea></div>
+<div class="field" data-field="method"><label for="method">6. Method</label><p class="hint">How should the AI approach the task? Choose a structured workflow, or ask the AI to explore and compare different options.</p><div class="preset"><select aria-label="Suggested method" data-preset-for="method"><option value="">Choose a suggestion…</option><option value="Work through the task using a structured process. First create an overall picture, then divide the task into relevant parts and work through them systematically before bringing them together into a result. Briefly explain the key steps and decisions along the way.">Structured approach</option><option value="Explore the issue from several relevant perspectives. Identify possible solutions or approaches and compare them, clearly outlining their advantages, disadvantages and consequences. Finish with a reasoned assessment of the options.">Analysis and comparison</option></select><button type="button" class="presetBtn" data-apply-preset="method">Insert</button></div><textarea id="method" placeholder="Describe the approach you want…"></textarea></div>
+<div class="field"><label for="output">7. Output</label><p class="hint">How should the response be structured and presented?</p><div class="example">Example: A table showing activities, responsibilities, milestones and risks.</div><textarea id="output" placeholder="Describe the format and level of detail…"></textarea></div>
+<div class="field" data-field="quality"><label for="quality">8. Quality assurance</label><p class="hint">What should the AI check or make explicit?</p><div class="preset"><select aria-label="Suggested quality checks" data-preset-for="quality"><option value="">Choose a suggestion…</option><option value="Clearly distinguish between information documented in the available material, your own inferences, assumptions and judgments. Make uncertainty, missing information and conflicting information explicit. Where possible, refer to the sources or parts of the material that support important conclusions. Do not invent facts, quotations or sources. Finish by identifying the most important points I should verify myself.">Evidence, assumptions, sources and uncertainty</option><option value="Check whether the response actually answers the task, whether there are logical gaps or contradictions, and whether important perspectives are missing. Point out anything I should verify myself.">Critical review of the result</option></select><button type="button" class="presetBtn" data-apply-preset="quality">Insert</button></div><div style="margin-top:12px"><label style="display:block;font-weight:400;margin:0"><input type="checkbox" id="criticalQuality"> <strong>Critical quality assurance</strong> – enable this to focus on genuine shortcomings rather than suggesting changes without clear added value.</label></div><textarea id="quality" placeholder="Specify what should be checked…"></textarea></div>
+<div class="field" data-field="clarification"><label for="clarification">9. Clarification</label><p class="hint">How should the AI handle missing or unclear information?</p><div class="example">Example: Ask no more than two essential questions before proceeding.</div><div class="preset"><select aria-label="Suggested clarification approach" data-preset-for="clarification"><option value="">Choose a suggestion…</option><option value="First assess whether the available information is sufficient to complete the task. Distinguish between essential gaps and information that is not necessary. Ask questions only when missing information could materially affect the result, and ask no more than two essential questions at a time. If you can proceed responsibly, make your assumptions and uncertainties clear.">Assess the information and clarify only what is necessary</option><option value="Start by briefly summarizing the information available to you, any important information that is missing, and any assumptions you may need to make. Explain how the gaps could affect the result. Ask no more than two essential clarifying questions at a time. Wait for me to review and approve your assessment of the information before proceeding with the task itself.">Summarize the information and wait for approval</option></select><button type="button" class="presetBtn" data-apply-preset="clarification">Insert</button></div><textarea id="clarification" placeholder="Describe when the AI should ask questions…"></textarea></div>
 </section>
 <section class="panel"><h2>3. Generate and refine your prompt</h2><p class="intro">Feel free to edit the text before copying it to your AI assistant.</p>
 <textarea id="finalPrompt" placeholder="Your finished prompt will appear here…" aria-label="Finished prompt"></textarea>
@@ -83,69 +71,43 @@ footer{text-align:center;color:var(--muted);padding:0 15px 25px;font-size:.85rem
 <button class="clear" id="reset">Reset</button>
 <input type="file" id="fileInput" accept=".txt,text/plain" class="hidden" aria-label="Choose a previously saved prompt file">
 </div>
-<div class="status" id="status" role="status" aria-live="polite"></div><p class="note">The tool combines your input into a prompt. You can copy it, download it as a TXT file, or later load a previously saved prompt. The tool does not send data to an AI service.</p></section>
-</main><footer>Prompt Builder · AI in Practice · Version 1.1 · English Edition</footer>
+<div class="status" id="status" role="status" aria-live="polite"></div><p class="note">The tool combines your input into a prompt. You can copy it, download it as a TXT file, or load a previously saved prompt. The tool does not send data to an AI service.</p></section>
+</main><footer>Prompt Builder · AI in Practice · Version 1.2</footer>
 <script>
-const fields=[["role","Role"],["task","Task"],["context","Context"],["purpose","Purpose"],["constraints","Constraints"],["method","Process"],["output","Output"],["quality","Quality assurance"],["clarification","Clarification"]];
+const fields=[["role","Role"],["task","Task"],["context","Context"],["purpose","Purpose"],["constraints","Constraints"],["method","Method"],["output","Output"],["quality","Quality assurance"],["clarification","Clarification"]];
 const advanced=["role","purpose","constraints","method","quality","clarification"];
 function level(){return document.querySelector('input[name=level]:checked').value}
-function updateMode(){
- const current=level();
- document.querySelectorAll("[data-field]").forEach(e=>e.classList.toggle("hidden",current==="simple"&&advanced.includes(e.dataset.field)));
- document.getElementById("professionalRoles").classList.toggle("hidden",current!=="professional");
- document.querySelector("[data-role-presets]").classList.toggle("hidden",current==="professional");
- document.getElementById("professionalMethods").classList.toggle("hidden",current!=="professional");
-}
+function updateMode(){document.querySelectorAll("[data-field]").forEach(e=>e.classList.toggle("hidden",level()==="simple"&&advanced.includes(e.dataset.field)))}
 document.querySelectorAll('input[name=level]').forEach(e=>e.addEventListener("change",updateMode));
 document.getElementById("generate").onclick=()=>{
- const currentLevel=level();
- const ids=currentLevel==="simple"?["task","context","output"]:fields.map(x=>x[0]);
+ const ids=level()==="simple"?["task","context","output"]:fields.map(x=>x[0]);
  const entries=fields.filter(x=>ids.includes(x[0])).map(x=>[x[1],document.getElementById(x[0]).value.trim()]).filter(x=>x[1]);
  const status=document.getElementById("status");
+
+ // Optional critical quality assurance: evaluate the material as a whole
+ // and require a concrete reason and real added value before suggesting changes.
+ if(level()!=="simple" && document.getElementById("criticalQuality").checked){
+  const criticalInstruction="Apply the principles of critical quality assurance:\\n"+
+   "• Holistic assessment: Assess the material as a whole. Consider both explicit and implicit evidence, and interpret information in context across the material.\\n"+
+   "• Demonstrable added value: Distinguish between actual shortcomings and possible improvements. Recommend changes only when you can identify a concrete problem, explain why the existing solution is insufficient, and describe the real value the change would add.\\n"+
+   "• Self-criticism: Challenge your own criticisms and improvement suggestions. Check whether the issue is already addressed elsewhere, whether a change would create repetition, and whether it would genuinely strengthen the result.\\n"+
+   "• Acceptance of what is sufficient: Be willing to conclude that the existing solution is already good enough. Do not suggest changes that merely make the material more explicit, longer or more detailed without demonstrable added value.";
+  const qualityEntry=entries.find(x=>x[0]==="Quality assurance");
+  if(qualityEntry) qualityEntry[1]+=(qualityEntry[1]?"\\n\\n":"")+criticalInstruction;
+  else entries.push(["Quality assurance",criticalInstruction]);
+ }
  if(!entries.some(x=>x[0]==="Task")){status.textContent="Please fill in at least the Task field.";document.getElementById("task").focus();return}
-
- // Integrate professional selections directly into the relevant prompt elements.
- if(currentLevel==="professional"){
-  const roles=[...document.querySelectorAll('input[name="proRole"]:checked')].map(e=>e.value);
-  const methods=[...document.querySelectorAll('input[name="proMethod"]:checked')].map(e=>e.value);
-  const roleEntry=entries.find(x=>x[0]==="Role");
-  const processEntry=entries.find(x=>x[0]==="Process");
-
-  if(roles.length){
-   const roleInstruction="Use the following AI roles: "+roles.map(x=>x.split(":")[0]).join(", ")+".\n"+roles.map(x=>"• "+x).join("\n");
-   if(roleEntry) roleEntry[1]=roleInstruction+(roleEntry[1]?"\n\nAdditional instruction: "+roleEntry[1]:"");
-   else entries.unshift(["Role",roleInstruction]);
-  }
-
-  if(methods.length){
-   const methodInstruction="Use the following analysis methods as an integrated part of the process:\n"+methods.map(x=>"• "+x).join("\n");
-   if(processEntry) processEntry[1]+=(processEntry[1]?"\n\n":"")+methodInstruction;
-   else entries.push(["Process",methodInstruction]);
-  }
- }
-
- // Keep the nine prompt elements in their defined order.
- const order=["Role","Task","Context","Purpose","Constraints","Process","Output","Quality assurance","Clarification"];
- entries.sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0]));
-
- let prompt="I would like help with the following task.\n\n";
- prompt+=entries.map(x=>x[0]+":\n"+x[1]).join("\n\n");
- if(!entries.some(x=>x[0]==="Clarification")){
-  prompt+="\n\nIf essential information is missing, point this out and ask only the questions that are necessary. Make relevant assumptions explicit.";
- }
-
- document.getElementById("finalPrompt").value=prompt;
- status.textContent=currentLevel==="professional"
-  ?"Prompt generated. The selected AI roles are included under Role, and the analysis methods under Process."
-  :"Prompt generated. Review and refine it before copying.";
+ let p="I would like help with the following task.\n"+entries.map(x=>"\n"+x[0]+":\n"+x[1]).join("\n");
+ p+="\n\nIf essential information is missing, point this out and ask only the questions that are necessary. Make any relevant assumptions explicit.";
+ document.getElementById("finalPrompt").value=p;status.textContent="Your prompt has been generated. Review and refine it before copying.";
 };
-document.getElementById("copy").onclick=async()=>{const t=document.getElementById("finalPrompt").value,s=document.getElementById("status");if(!t.trim()){s.textContent="Generate a prompt first.";return}try{await navigator.clipboard.writeText(t);s.textContent="Prompt copied."}catch(e){document.getElementById("finalPrompt").select();s.textContent="Select the text and copy it manually."}};
+document.getElementById("copy").onclick=async()=>{const t=document.getElementById("finalPrompt").value,s=document.getElementById("status");if(!t.trim()){s.textContent="Generate a prompt first.";return}try{await navigator.clipboard.writeText(t);s.textContent="The prompt has been copied."}catch(e){document.getElementById("finalPrompt").select();s.textContent="Select the text and copy it manually."}};
 
 // Download the finished prompt as a plain text file.
 document.getElementById("download").onclick=()=>{
  const text=document.getElementById("finalPrompt").value.trim();
  const status=document.getElementById("status");
- if(!text){status.textContent="Generate a prompt first, or enter text in the field.";return}
+ if(!text){status.textContent="Generate a prompt first, or enter text in the prompt box.";return}
  const blob=new Blob([text+"\\n"],{type:"text/plain;charset=utf-8"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
@@ -155,7 +117,7 @@ document.getElementById("download").onclick=()=>{
  status.textContent="The prompt has been downloaded as a TXT file.";
 };
 
-// Load a previously saved TXT prompt. Recognised headings are mapped back to the builder fields.
+// Load a previous TXT prompt. Recognized headings are mapped back to the builder fields.
 document.getElementById("load").onclick=()=>document.getElementById("fileInput").click();
 document.getElementById("fileInput").addEventListener("change",async(event)=>{
  const file=event.target.files[0];
@@ -163,7 +125,7 @@ document.getElementById("fileInput").addEventListener("change",async(event)=>{
  if(!file)return;
  try{
   const text=await file.text();
-  const labels={"Role":"role","Task":"task","Context":"context","Purpose":"purpose","Constraints":"constraints","Method":"method","Process":"method","Output":"output","Quality assurance":"quality","Clarification":"clarification"};
+  const labels={"Role":"role","Task":"task","Context":"context","Purpose":"purpose","Constraints":"constraints","Method":"method","Output":"output","Quality assurance":"quality","Clarification":"clarification"};
   const escaped=Object.keys(labels).map(x=>x.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&"));
   const headingPattern=new RegExp("^(?:"+escaped.join("|")+"):\\s*$","gm");
   const matches=[...text.matchAll(headingPattern)];
@@ -181,23 +143,22 @@ document.getElementById("fileInput").addEventListener("change",async(event)=>{
    document.querySelector('input[value="'+(hasAdvanced?"advanced":"simple")+'"]').checked=true;
    updateMode();
    document.getElementById("finalPrompt").value=text.trim();
-   status.textContent=restored+" Prompt fields have been loaded. Review and adapt them as needed, then select Generate prompt to build a new version.";
+   status.textContent=restored+" prompt fields have been loaded. Review and adapt them as needed, then select Generate prompt to build a new version.";
   }else{
    document.getElementById("finalPrompt").value=text.trim();
-   status.textContent="The file has been loaded into the prompt field, but it did not contain Prompt Builder headings. You can edit the text or use it as a starting point manually.";
+   status.textContent="The file has been loaded into the prompt box, but it did not contain Prompt Builder headings. You can edit the text or use it as a starting point manually.";
   }
- }catch(error){status.textContent="The file could not be read. Try a plain TXT file."}
+ }catch(error){status.textContent="The file could not be read. Please try a standard TXT file."}
  event.target.value="";
 });
 
 document.getElementById("reset").onclick=()=>{
- const confirmed=window.confirm("Do you want to reset Prompt Builder?\\n\\nAlle udfyldte felter og den genererede prompt bliver slettet. Denne handling kan ikke fortrydes.\\n\\nSelect Cancel to keep your work.");
+ const confirmed=window.confirm("Do you want to reset Prompt Builder?\\n\\nAll completed fields and the generated prompt will be deleted. This action cannot be undone.\\n\\nSelect Cancel to keep your work.");
  if(!confirmed){
-  document.getElementById("status").textContent="Reset cancelled. Your work has been kept.";
+  document.getElementById("status").textContent="Resetling annulleret. Dit arbejde er bevaret.";
   return;
  }
  fields.forEach(x=>document.getElementById(x[0]).value="");
- document.querySelectorAll('input[name="proRole"],input[name="proMethod"]').forEach(e=>e.checked=false);
  document.getElementById("finalPrompt").value="";
  document.querySelector('input[value=simple]').checked=true;
  document.querySelectorAll(".preset select").forEach(s=>s.selectedIndex=0);
@@ -210,30 +171,22 @@ document.querySelectorAll("[data-apply-preset]").forEach(button=>{
   const id=button.dataset.applyPreset;
   const select=document.querySelector('[data-preset-for="'+id+'"]');
   const field=document.getElementById(id);
-  if(!select.value){document.getElementById("status").textContent="Choose a suggestion first.";return}
-  const selectedText=select.value.trim();
-  const existingText=field.value.trim();
-  if(existingText.split("\\n").map(x=>x.trim()).includes(selectedText)){
-   document.getElementById("status").textContent="This suggestion has already been inserted.";
-   return;
-  }
-  field.value=existingText ? existingText+"\\n"+selectedText : selectedText;
-  select.selectedIndex=0;
-  document.getElementById("status").textContent=existingText
-   ?"The suggestion has been added. You can continue selecting more suggestions or edit the text."
-   :"The suggested text has been inserted. You can edit it freely.";
+  if(!select.value){document.getElementById("status").textContent="Please choose a suggestion first.";return}
+  if(field.value.trim()&&!confirm("This field already contains text. Do you want to replace it with the suggested text?"))return;
+  field.value=select.value;
+  document.getElementById("status").textContent="The suggested text has been inserted. You can edit it freely.";
   field.focus();
  });
 });
 </script>
 <section class="about-tool" aria-labelledby="about-tool-heading">
-  <h2 id="about-tool-heading">About the tool</h2>
+  <h2 id="about-tool-heading">About this tool</h2>
   <p>Prompt Builder was developed by Brian Lillelund as a practical companion to the book
-  <strong>AI i praksis – Fra bruger til kompetent AI-bruger</strong>. Bogen præsenterer en
-  praktisk tilgang til at forstå og anvende AI i hverdagen og arbejdslivet. Prompt Builder
-  omsætter bogens arbejde med Prompt Engineering til et konkret værktøj.</p>
+  <strong>AI in Practice – From User to Competent AI User</strong>. The book presents a
+  practical approach to understanding and using AI in everyday life and at work. Prompt Builder
+  turns the book’s approach to prompt engineering into a practical tool.</p>
   <p>Learn more about the book and its tools at
-  <a href="https://sites.google.com/view/roisystemet" target="_blank" rel="noopener noreferrer">Ro i systemet</a>.</p>
+  <a href="https://sites.google.com/view/roisystemet" target="_blank" rel="noopener noreferrer">The Calm System</a>.</p>
 </section>
 
 </body></html>
